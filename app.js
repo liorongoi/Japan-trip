@@ -22,13 +22,13 @@ const gdir = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},$
 const map = L.map('map', {zoomControl:true, attributionControl:true, maxZoom:19}).setView([35.68, 139.76], 12);
 const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:18, attribution:'Imagery © Esri, Maxar, Earthstar Geographics'});
 const gsi = L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg', {maxZoom:19, maxNativeZoom:18, attribution:'Aerial photos: GSI Japan (地理院タイル)'});
-const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap contributors'});
+const osm = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:18, attribution:'Map © Esri, HERE, Garmin, OpenStreetMap contributors'});
 const labels = L.layerGroup([
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:18, opacity:.85}),
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:18})
 ]);
 const base = store.get('base', 'Satellite (Esri)');
-const BASES = {'Satellite (Esri)':esri, 'Aerial photo (GSI Japan)':gsi, 'Street map':osm};
+const BASES = {'Satellite (Esri)':esri, 'Aerial photo (GSI Japan)':gsi, 'Street map (English)':osm};
 (BASES[base] || esri).addTo(map);
 if (store.get('labels', true)) labels.addTo(map);
 
