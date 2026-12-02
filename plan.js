@@ -69,6 +69,7 @@ const P = {
  pola:['Pola Museum of Art',35.2667,139.0381,'s'],
  // Kyoto
  kyotost:['JR Kyoto Station',34.9858,135.7588,'t'],
+ toji:['To-ji Temple (Kobo-ichi market on the 21st)',34.9806,135.7478,'s'],
  gion:['Gion and Yasaka Shrine',35.0037,135.7785,'s'],
  pontocho:['Pontocho alley',35.0055,135.7710,'f'],
  kaburenjo:['Miyako Odori (Gion Kobu Kaburenjo)',35.0018,135.7760,'s'],
@@ -448,14 +449,18 @@ const DAYS = [
   ['12:30','kifune','Kifune Shrine lantern steps, lunch by the river.']]}]},
 {n:11,date:'2027-04-21',city:'kyoto',title:'Nara (and Uji)',hotel:'Kyoto',opts:[
  {k:'A',name:'Nara classic',fit:'Deer and the Great Buddha',steps:[
-  ['>','Kintetsu limited express Kyoto to Kintetsu-Nara, 35 min.'],
-  ['09:30','narapark','Nara Park: bowing deer (they also head-butt; crackers about ¥200).'],
+  ['>','Walk 15 min from Kyoto Station.'],
+  ['07:30','toji','Kobo-ichi flea market at To-ji (only on the 21st): antiques, kimono, ceramics, snacks.'],
+  ['>','Kintetsu from Toji Station (next to the temple) to Kintetsu-Nara, about 40 min with a change at Yamato-Saidaiji.'],
+  ['09:45','narapark','Nara Park: bowing deer (they also head-butt; crackers about ¥200).'],
   ['10:30','todaiji','Todai-ji Great Buddha; kids crawl through the pillar.'],
   ['12:00','kintetsunara','Lunch: Kamameshi Shizuka.'],
   ['13:30','kasuga','Kasuga Taisha lanterns.'],
   ['15:00','kintetsunara','Nakatanidou mochi pounding, then back to Kyoto.']]},
  {k:'B',name:'Nara, then Uji wisteria',fit:'One train line, flowers and matcha',steps:[
-  ['09:00','narapark','Nara Park and Todai-ji.'],
+  ['07:30','toji','Kobo-ichi flea market at To-ji (only on the 21st).'],
+  ['>','Kintetsu from Toji Station to Kintetsu-Nara, about 40 min.'],
+  ['09:45','narapark','Nara Park and Todai-ji.'],
   ['>','JR Nara Line Nara to Uji, about 30 min.'],
   ['13:30','byodoin','Byodo-in wisteria (best about 20 Apr to 1 May).'],
   ['15:00','byodoin','Matcha at Nakamura Tokichi. JR back to Kyoto, 17 min.']]},
@@ -614,6 +619,63 @@ const WEATHER = {
  osaka:{rain:['Kaiyukan aquarium','Cup Noodles Museum Ikeda','Umeda underground malls','Universal in light rain (bring ponchos)'],hot:['Kaiyukan in the afternoon','Minoo valley in the morning','Evening river cruise in Dotonbori'],cold:['Kuromon and Dotonbori street food','Spa World (check age and tattoo rules)','Round1 arcades']}
 };
 
+/* Streets to stroll: shopping streets and lively lanes on or next to each day's route.
+   on: which day options pass by them, as day number + option letter. path: start to end (approximate). */
+const STREETS = [
+ {name:'Kobo-ichi flea market at To-ji',city:'Kyoto',market:true,links:['toji','kyotost'],on:['11A','11B'],path:[[34.9815,135.7465],[34.9805,135.7480],[34.9795,135.7495]],what:'Held only on the 21st of each month, so it falls on 21 Apr: about 1,000 stalls of antiques, old kimono, ceramics, plants and street food around To-ji\'s five-storey pagoda, from about 5:00.'},
+ {name:'Toyosu Senkyaku Banrai market street',city:'Toyosu',market:true,links:['teamlab','toyosu'],on:['5A'],path:[[35.6462,139.7838],[35.6450,139.7856]],what:'Edo-style food market street next to Toyosu Market: sushi, grilled seafood, a hot-spring foot bath.'},
+ {name:'Kamakura farmers market (Renbai)',city:'Kamakura',market:true,links:['kamakura'],on:['4C'],path:[[35.3182,139.5506],[35.3185,139.5512]],what:'Small daily market of local farmers by Kamakura Station, plus a famous bakery stall inside.'},
+ {name:'Nakamise-dori and Denboin-dori',links:['sensoji'],city:'Asakusa',on:['1A','2A','2B'],path:[[35.7111,139.7964],[35.7139,139.7966],[35.7125,139.7966],[35.7124,139.7935]],what:'Senso-ji\'s 250 m souvenir lane (ningyo-yaki cakes, fans, rice crackers), then Edo-style shop fronts on Denboin-dori.'},
+ {name:'Kappabashi-dori',links:['kappabashi','sensoji'],city:'Asakusa',on:['2A'],path:[[35.7085,139.7884],[35.7165,139.7888]],what:'Kitchen town: Japanese knives, plastic food samples, chopsticks, ceramics. Shops close on Sundays.'},
+ {name:'Ameyoko',links:['ueno','uenopark'],market:true,city:'Ueno',on:['1A','1B','2C'],path:[[35.7083,139.7741],[35.7120,139.7752]],what:'Market street under the train tracks: fruit on sticks, snacks, sneakers, cosmetics, cheap street food.'},
+ {name:'Yanaka Ginza and Yuyake Dandan steps',links:['yanaka','nezu'],city:'Yanaka',on:['2C'],path:[[35.7280,139.7672],[35.7276,139.7658],[35.7271,139.7645]],what:'Old-Tokyo shopping lane: croquettes, sweets, craft shops, cat figures on the roofs.'},
+ {name:'Akihabara Chuo-dori (Electric Town)',links:['akiba'],city:'Akihabara',on:['2A','2C'],path:[[35.6968,139.7713],[35.7030,139.7714]],what:'Arcades, anime and figure shops, retro games, gacha halls. Pedestrian-only on Sunday afternoons.'},
+ {name:'Takeshita-dori',links:['meiji','takeshita'],city:'Harajuku',on:['3A'],path:[[35.6714,139.7026],[35.6705,139.7066]],what:'Teen fashion, crepes, rainbow candy floss, purikura photo booths.'},
+ {name:'Cat Street',links:['takeshita','parco'],city:'Harajuku to Shibuya',on:['3A'],path:[[35.6690,139.7060],[35.6655,139.7055],[35.6620,139.7040]],what:'Quiet back lane of streetwear, sneaker and vintage shops, a nicer walk than the main road.'},
+ {name:'Omotesando avenue',links:['meiji','omotesando'],city:'Harajuku',on:['3A'],path:[[35.6700,139.7030],[35.6650,139.7125]],what:'Tree-lined avenue of flagship stores and striking architecture; Kiddy Land toy store and Omotesando Hills.'},
+ {name:'Shibuya Center-gai',links:['shibuyasky','parco'],city:'Shibuya',on:['3A','3B'],path:[[35.6597,139.7005],[35.6612,139.6980]],what:'Busy pedestrian street from the crossing: shoes, music, cheap eats, arcades.'},
+ {name:'Shimokitazawa lanes',links:['shimokita'],city:'Shimokitazawa',on:['3B'],path:[[35.6605,139.6665],[35.6615,139.6680],[35.6635,139.6690]],what:'Vintage clothing, records, small cafés, the Reload and Mikan new shopping strips by the tracks.'},
+ {name:'Kichijoji Sun Road',links:['inokashira','harmonica'],city:'Kichijoji',on:['3C'],path:[[35.7035,139.5797],[35.7068,139.5805]],what:'Covered shopping street by Harmonica Yokocho alleys: Satou\'s famous menchi-katsu, bakeries, Ghibli-style gift shops.'},
+ {name:'Jimbocho book town',links:['yasukuni','tokyodome'],city:'Jimbocho',on:['3D'],path:[[35.6958,139.7570],[35.6960,139.7620]],what:'Second-hand bookshops, old manga and posters, and Tokyo\'s best curry rice lunch spots.'},
+ {name:'Komachi-dori',links:['kamakura'],city:'Kamakura',on:['4C'],path:[[35.3195,139.5510],[35.3230,139.5525]],what:'Snack and souvenir street to Tsurugaoka Hachimangu: sweet potato soft-serve, senbei, Ghibli shop.'},
+ {name:'Enoshima Benzaiten Nakamise',links:['enoshima'],city:'Enoshima',on:['4C'],path:[[35.3003,139.4815],[35.2997,139.4795]],what:'Steep lane of seafood stalls up to the island shrine; try the pressed octopus crackers.'},
+ {name:'Ginza Chuo-dori',links:['ginza','hamarikyu'],city:'Ginza',on:['2B','5B','17C'],path:[[35.6745,139.7672],[35.6680,139.7620]],what:'Flagships (Uniqlo 12 floors, Itoya stationery, Muji), department-store food halls; car-free on weekend afternoons.'},
+ {name:'Tsukiji outer market lanes',links:['tsukiji'],market:true,city:'Tsukiji',on:['5B'],path:[[35.6650,139.7700],[35.6663,139.7713]],what:'Knife shops, tamagoyaki stands, tuna skewers, dried seafood and tea.'},
+ {name:'Hakone-Yumoto shopping street',links:['yumoto'],city:'Hakone',on:['6A'],path:[[35.2328,139.1064],[35.2320,139.1030]],what:'Onsen-town street from the station: fish cakes, manju buns, woodwork (yosegi marquetry), a foot bath.'},
+ {name:'Old Tokaido cedar avenue',links:['hakoneshrine','motohakone'],city:'Moto-Hakone',on:['7A','7B'],path:[[35.2010,139.0265],[35.1965,139.0300]],what:'400-year-old cedar trees along the old Edo highway, by the lake.'},
+ {name:'Hanamikoji and Shirakawa',links:['gion','kaburenjo'],city:'Gion, Kyoto',on:['8A','8C','9C'],path:[[35.0037,135.7752],[35.0005,135.7752],[35.0037,135.7752],[35.0058,135.7740],[35.0065,135.7765]],what:'Teahouse street and the willow-lined Shirakawa canal. Stay on the public streets.'},
+ {name:'Pontocho alley',links:['gion'],city:'Kyoto',on:['8A'],path:[[35.0090,135.7710],[35.0035,135.7712]],what:'Narrow lantern-lit lane of restaurants by the river; best after dark.'},
+ {name:'Kiyomizu-zaka, Sannenzaka, Ninenzaka, Nene-no-michi',links:['kiyomizu','kodaiji','gion'],city:'Higashiyama, Kyoto',on:['9A','9C'],path:[[34.9952,135.7840],[34.9962,135.7818],[34.9985,135.7807],[35.0010,135.7800],[35.0035,135.7795]],what:'Stone-paved slopes of pottery, pickles, matcha sweets, chopstick and fan shops, and a Starbucks in a townhouse.'},
+ {name:'Fushimi Inari approach',links:['inari'],city:'Fushimi, Kyoto',on:['9A','9B'],path:[[34.9675,135.7700],[34.9670,135.7725]],what:'Street-food stalls by the shrine gate: inari sushi, grilled mochi, fox-shaped senbei.'},
+ {name:'Arashiyama main street',links:['bamboo','tenryuji'],city:'Arashiyama',on:['10A','10B'],path:[[35.0145,135.6780],[35.0160,135.6730]],what:'Matcha soft-serve, croquettes, tofu snacks, kimono-fabric goods by the bamboo grove.'},
+ {name:'Saga-Toriimoto preserved street',links:['otagi'],city:'Arashiyama',on:['10A'],path:[[35.0270,135.6620],[35.0285,135.6595]],what:'Thatched houses on the walk to Otagi Nenbutsu-ji; quiet, few shops, very old Kyoto.'},
+ {name:'Philosopher\'s Path',links:['ginkakuji','nanzenji'],city:'Kyoto',on:['10C'],path:[[35.0265,135.7955],[35.0200,135.7950],[35.0145,135.7945]],what:'2 km canal walk with small craft shops, cafés and cat-friendly corners.'},
+ {name:'Kibune riverside street',links:['kifune'],city:'Kibune',on:['10D'],path:[[35.1210,135.7630],[35.1245,135.7630]],what:'Ryokan and riverside restaurants along the stream up to the lantern steps.'},
+ {name:'Higashimuki shopping street',links:['kintetsunara','narapark'],city:'Nara',on:['11A','11B'],path:[[34.6830,135.8285],[34.6850,135.8282]],what:'Covered street by Kintetsu-Nara: mochi pounding at Nakatanidou, deer souvenirs, Nara sweets.'},
+ {name:'Naramachi',links:['kintetsunara'],city:'Nara',on:['11A'],path:[[34.6790,135.8290],[34.6775,135.8300],[34.6760,135.8305]],what:'Old merchant-house lanes with craft shops, sake and quiet cafés.'},
+ {name:'Byodo-in omotesando',links:['byodoin'],city:'Uji',on:['11B'],path:[[34.8902,135.8060],[34.8895,135.8073]],what:'Tea shops roasting matcha, green-tea soba, tea-ware and sweets.'},
+ {name:'Nishiki Market',links:['nishiki','samurai'],market:true,city:'Kyoto',on:['12A'],path:[[35.0050,135.7620],[35.0050,135.7675]],what:'400 m of food stalls: pickles, tamagoyaki, soy-milk doughnuts, Aritsugu knives.'},
+ {name:'Teramachi and Shinkyogoku arcades',links:['nishiki','teramachi'],city:'Kyoto',on:['12A','12C'],path:[[35.0090,135.7678],[35.0040,135.7680]],what:'Covered streets of souvenirs, school-trip goods, anime shops, stationery and old temples tucked in between.'},
+ {name:'Universal CityWalk',links:['usj'],city:'Osaka',on:['13A'],path:[[34.6672,135.4350],[34.6665,135.4330]],what:'Shops and food before and after the park; TAKOPA takoyaki hall.'},
+ {name:'Tenjinbashisuji shopping street',links:['hepfive'],city:'Osaka',on:['13C'],path:[[34.6990,135.5115],[34.7100,135.5120]],what:'Japan\'s longest covered shopping street (2.6 km): cheap snacks, local shops, Osaka Tenmangu shrine.'},
+ {name:'Shinsaibashi-suji',links:['dotonbori'],city:'Osaka',on:['13B','14C'],path:[[34.6755,135.5010],[34.6690,135.5014]],what:'600 m covered street of fashion, drugstores, Pokemon Cafe and Daimaru, ending at Dotonbori.'},
+ {name:'Dotonbori canal walk',links:['dotonbori','hozenji'],city:'Osaka',on:['13B','14A','14C'],path:[[34.6688,135.4990],[34.6687,135.5040]],what:'Neon signs, the Glico runner, takoyaki stands, a river cruise.'},
+ {name:'Hozenji Yokocho',links:['dotonbori'],city:'Osaka',on:['14A'],path:[[34.6681,135.5022],[34.6678,135.5032]],what:'Stone lane with a moss-covered Buddha and tiny old restaurants.'},
+ {name:'Amerikamura',links:['shinsaibashi'],city:'Osaka',on:['14C'],path:[[34.6725,135.4975],[34.6712,135.4995]],what:'Streetwear, vintage and sneaker shops around Triangle Park.'},
+ {name:'Kuromon Market',links:['kuromon','denden'],market:true,city:'Osaka',on:['14C'],path:[[34.6670,135.5065],[34.6635,135.5060]],what:'Covered food market: grilled scallops, wagyu skewers, fresh fruit.'},
+ {name:'Den Den Town (Sakaisuji)',links:['denden','shinsekai'],city:'Osaka',on:['14A','14C'],path:[[34.6600,135.5058],[34.6545,135.5058]],what:'Osaka\'s electronics and anime street: figures, retro games, arcades.'},
+ {name:'Jan Jan Yokocho',links:['shinsekai'],city:'Shinsekai, Osaka',on:['14A'],path:[[34.6505,135.5050],[34.6488,135.5058]],what:'Retro alley of kushikatsu counters and shogi parlours below Tsutenkaku.'},
+ {name:'Hondori arcade',links:['hiroshima'],city:'Hiroshima',on:['15A'],path:[[34.3935,132.4570],[34.3935,132.4620]],what:'Main covered shopping street next to the Peace Park; Hiroshima carp goods and Andersen bakery.'},
+ {name:'Miyajima Omotesando',links:['miyajima'],city:'Miyajima',on:['15A'],path:[[34.2990,132.3210],[34.2975,132.3225]],what:'Shopping street to the shrine: momiji manju cakes, grilled oysters, the giant rice scoop.'},
+ {name:'Kitano-zaka and Nankinmachi',links:['kitano','harborland'],city:'Kobe',on:['15B'],path:[[34.7010,135.1915],[34.6955,135.1930],[34.6880,135.1880]],what:'Slope of old Western houses and cafés down to Kobe\'s Chinatown street food.'},
+ {name:'Marunouchi Naka-dori',links:['kitte','tokyost'],city:'Tokyo Station',on:['16B'],path:[[35.6830,139.7640],[35.6760,139.7625]],what:'Tree-lined brick avenue of boutiques next to Tokyo Station; KITTE has Japanese design shops.'},
+ {name:'Omoide Yokocho',links:['omoide','tmg'],city:'Shinjuku',on:['16C'],path:[[35.6928,139.6997],[35.6938,139.6995]],what:'Smoky yakitori alley by the tracks; walk through, then Don Quijote and the Godzilla head nearby.'},
+ {name:'Sunshine 60-dori and Otome Road',links:['sunshine'],city:'Ikebukuro',on:['17A'],path:[[35.7300,139.7120],[35.7290,139.7175],[35.7310,139.7195],[35.7285,139.7195]],what:'Arcades, Animate, anime and game shops leading to Sunshine City.'},
+ {name:'Nakano Sun Mall to Broadway',links:['nakano'],city:'Nakano',on:['17B'],path:[[35.7065,139.6658],[35.7085,139.6658]],what:'Covered street into Nakano Broadway\'s 4 floors of manga, figures and collectibles.'},
+ {name:'Koenji Look and Pal streets',links:['koenji'],city:'Koenji',on:['17B'],path:[[35.7050,139.6495],[35.7020,139.6505]],what:'Vintage and thrift shops, cheap eats, live-music bars.'},
+ {name:'Naritasan Omotesando',links:['naritasan'],city:'Narita',on:['18C'],path:[[35.7770,140.3135],[35.7855,140.3180]],what:'800 m lane of eel restaurants, pickles and crafts down to the temple.'}
+];
+
 const CITY = {tokyo:'Tokyo',hakone:'Hakone',kyoto:'Kyoto',osaka:'Osaka'};
-return {P,HOTELS,FOOD,DAYS,FUJI,WEATHER,CITY};
+return {P,HOTELS,FOOD,DAYS,FUJI,WEATHER,CITY,STREETS};
 })();

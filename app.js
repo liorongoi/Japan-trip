@@ -36,7 +36,8 @@ const routeLayer = L.layerGroup().addTo(map);
 const hotelLayer = L.layerGroup();
 const foodLayer = L.layerGroup();
 const sightLayer = L.layerGroup();
-const OVER = {'Road, rail and place labels':labels, 'Hotels':hotelLayer, 'Restaurants':foodLayer, 'All 178 researched sights':sightLayer};
+const streetLayer = L.layerGroup();
+const OVER = {'Road, rail and place labels':labels, 'Hotels':hotelLayer, 'Restaurants':foodLayer, 'All 178 researched sights':sightLayer, 'Shopping streets and walks':streetLayer};
 L.control.layers(BASES, OVER, {collapsed:true, position:'topright'}).addTo(map);
 map.on('baselayerchange', e => store.set('base', e.name));
 map.on('overlayadd overlayremove', e => { if (e.layer === labels) store.set('labels', e.type === 'overlayadd'); });
@@ -48,6 +49,20 @@ for (const h of HOTEL) L.marker([h.lat, h.lng], {icon:icon(`<div class="sq" styl
   .bindPopup(pinPop(h.name, `<p>${esc(h.type)} · ${esc(h.walk)}</p><p>${esc(h.rooms)}</p>`, h)).addTo(hotelLayer);
 for (const r of FOOD) L.marker([r.lat, r.lng], {icon:icon(`<div class="sq" style="background:var(--food)">F</div>`, '', 20), title:r.name})
   .bindPopup(pinPop(r.name, `<p>${esc(r.what)} · ${esc(r.where)}</p><p>${esc(r.why)}</p>`, r)).addTo(foodLayer);
+const walkUrl = st => `https://www.google.com/maps/dir/?api=1&origin=${st.path[0][0]},${st.path[0][1]}&destination=${st.path[st.path.length-1][0]},${st.path[st.path.length-1][1]}&travelmode=walking`;
+const streetLine = (st, layer, label) => {
+  L.polyline(st.path, {color:'#fff', weight:9, opacity:.75}).addTo(layer);
+  const ln = L.polyline(st.path, {color:'#2a7f62', weight:5}).addTo(layer);
+  ln.bindPopup(`<div class="pop"><h3>${esc(st.name)}</h3><p>${esc(st.city)}</p><p>${esc(st.what)}</p><p><a href="${walkUrl(st)}" target="_blank" rel="noopener">Walk it in Google Maps</a></p></div>`);
+  if (label) ln.bindTooltip((st.market ? '🏮 ' : '🛍 ') + esc(st.name), {permanent:true, direction:'center', className:'lbl st'});
+};
+for (const st of T.STREETS) streetLine(st, streetLayer, false);
+const dist = (a, b) => Math.hypot((a[0]-b[0]) * 111000, (a[1]-b[1]) * 91000);
+function connectors(st, layer) {
+  for (const k of st.links || []) { const p = PLACE[k]; if (!p) continue; const q = [p.lat, p.lng];
+    const ends = [st.path[0], st.path[st.path.length - 1]]; const e = dist(ends[0], q) < dist(ends[1], q) ? ends[0] : ends[1];
+    if (dist(e, q) > 60 && dist(e, q) < 3000) L.polyline([e, q], {color:'#2a7f62', weight:3, dashArray:'2 6', opacity:.95}).addTo(layer); }
+}
 fetch('places.json').then(r => r.json()).then(list => {
   for (const p of list) { if (typeof p.lat !== 'number') continue;
     L.circleMarker([p.lat, p.lng], {radius:p.top_pick ? 7 : 5, color:'#fff', weight:1.5, fillColor:p.top_pick ? '#d7372a' : '#f2b705', fillOpacity:.95})
@@ -66,8 +81,9 @@ $('locate').addEventListener('click', () => {
   }, () => {}, {enableHighAccuracy:true, timeout:10000});
 });
 
-function drawRoute(steps) {
+function drawRoute(steps, streets) {
   routeLayer.clearLayers();
+  for (const st of streets || []) { streetLine(st, routeLayer, true); connectors(st, routeLayer); }
   const pts = []; let n = 0;
   for (const s of steps) {
     if (s[0] === '>') continue;
@@ -85,7 +101,8 @@ function drawRoute(steps) {
     L.polyline(pts, {color:'#fff', weight:7, opacity:.8}).addTo(routeLayer);
     L.polyline(pts, {color:'#d7372a', weight:4, dashArray:'8 7'}).addTo(routeLayer);
   }
-  if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(.25), {maxZoom:15});
+  for (const st of streets || []) for (const q of st.path) pts.push(q);
+  if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(.2), {maxZoom:15});
 }
 
 /* Views */
@@ -106,6 +123,8 @@ function dayView(n) {
       <div class="links"><a href="${gdir(p)}" target="_blank" rel="noopener">Navigate</a><a href="${gmap(p)}" target="_blank" rel="noopener">Google Maps</a></div></div></li>`;
   }).join('');
   const w = T.WEATHER[d.city];
+  const streets = T.STREETS.filter(st => st.on.includes(d.n + k));
+  const walks = streets.length ? `<div class="sec"><h3 class="s">Streets and markets to stroll on this route</h3><p class="lead">Each one leads to or links the day's sights. On the map: green line = the street, dotted green = the short walk to the sight.</p>${streets.map(st => `<div class="card walk"><h4>${st.market ? '🏮 Market: ' : '🛍 '}${esc(st.name)}</h4><div class="meta">${esc(st.city)}${(st.links || []).length ? ' · links ' + st.links.map(k => PLACE[k] ? esc(PLACE[k].name) : '').filter(Boolean).join(' and ') : ''}</div><p>${esc(st.what)}</p><div class="links"><a href="${walkUrl(st)}" target="_blank" rel="noopener">Walk it in Google Maps</a></div></div>`).join('')}</div>` : '';
   panel.innerHTML = strip(d.n) + `
   <div class="sec dayhead"><h2>Day ${d.n}: ${esc(d.title)}</h2>
    <p>${fmt(d.date)} 2027 · ${esc(T.CITY[d.city])}${d.hotel ? ' · sleeping in ' + esc(d.hotel) : ''}</p>
@@ -113,6 +132,7 @@ function dayView(n) {
    <div class="opts" role="group" aria-label="Plan options">${opts.map(x => `<button data-opt="${x.k}" aria-pressed="${x.k === k}"><b>${x.k}</b>${esc(x.name)}</button>`).join('')}</div>
    <p class="fit">Best for: ${esc(o.fit)}${k === 'F' ? '. Check <a href="https://isfujivisible.com/" target="_blank" rel="noopener">isfujivisible.com</a> the evening before (updates about 16:00 Japan time).' : ''}</p></div>
   <ol class="tt">${rows}</ol>
+  ${walks}
   <div class="sec"><h3 class="s">If the weather turns</h3><div class="wx">
    <div><h4>Rainy</h4><ul>${w.rain.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
    <div><h4>Hot</h4><ul>${w.hot.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -120,7 +140,7 @@ function dayView(n) {
    <p class="note">Times are a plan, not a schedule: check opening hours and book timed tickets ahead (see Info).</p></div>`;
   panel.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => { store.set('opt' + d.n, b.dataset.opt); dayView(d.n); panel.scrollTo({top:0}); }));
   panel.querySelectorAll('[data-fly]').forEach(b => b.addEventListener('click', () => { const p = PLACE[b.dataset.fly]; if (p) map.setView([p.lat, p.lng], 16); }));
-  drawRoute(o.steps);
+  drawRoute(o.steps, streets);
   const cur = $('strip').querySelector('[aria-current=true]'); if (cur) cur.scrollIntoView({inline:'center', block:'nearest'});
 }
 function hotelsView() {
