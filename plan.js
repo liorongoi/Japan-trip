@@ -676,6 +676,100 @@ const STREETS = [
  {name:'Naritasan Omotesando',links:['naritasan'],city:'Narita',on:['18C'],path:[[35.7770,140.3135],[35.7855,140.3180]],what:'800 m lane of eel restaurants, pickles and crafts down to the temple.'}
 ];
 
+
+/* Japanese Alps versions (swap in instead of Hakone) */
+Object.assign(P, {
+ nagoyast:['JR Nagoya Station',35.1709,136.8815,'t'], takayamast:['JR Takayama Station',36.1410,137.2510,'t'],
+ sanmachi:['Sanmachi Suji old town, Takayama',36.1395,137.2600,'s'], yataikaikan:['Takayama Festival Floats Exhibition Hall',36.1475,137.2590,'s'],
+ miyagawa:['Miyagawa Morning Market',36.1430,137.2600,'s'], jinya:['Takayama Jinya and Jinya-mae market',36.1390,137.2575,'s'],
+ hidafolk:['Hida Folk Village',36.1335,137.2380,'s'], shinhotaka:['Shinhotaka Ropeway',36.2860,137.5720,'s'],
+ shirakawago:['Shirakawa-go village (Ogimachi)',36.2570,136.9060,'s'], shiroyama:['Shiroyama viewpoint, Shirakawa-go',36.2635,136.9075,'s'],
+ kanazawast:['JR Kanazawa Station',36.5780,136.6480,'t'], omicho:['Omicho Market, Kanazawa',36.5715,136.6565,'s'],
+ matsumotost:['JR Matsumoto Station',36.2310,137.9640,'t'], matsumotojo:['Matsumoto Castle',36.2385,137.9690,'s'],
+ omachi:['Shinano-Omachi Station (hotel area)',36.5020,137.8600,'t'], ogizawa:['Ogizawa (Alpine Route start)',36.5650,137.7250,'t'],
+ kurobedam:['Kurobe Dam',36.5660,137.6620,'s'], murodo:['Murodo and the Yuki-no-Otani snow wall',36.5770,137.5960,'s'],
+ bijodaira:['Bijodaira',36.5780,137.4560,'t'], tateyamast:['Tateyama Station',36.5823,137.4416,'t'], toyamast:['JR Toyama Station',36.7013,137.2133,'t']});
+const ALPS = [
+ {id:'1', name:'Takayama and Shirakawa-go', short:'Old towns, no lost days',
+  swaps:'Replaces the 2 Hakone nights (Days 6 to 8). Kyoto, Osaka and Tokyo stay as they are. You lose the Hakone onsen and ropeway, but Fuji can still be done on a Tokyo day.',
+  tips:['Send big bags from Tokyo to the Kyoto hotel by takkyubin on Day 5 evening; travel with one small bag each.','The Takayama Spring Festival is on 14 and 15 April every year, one day before you arrive. The floats hall shows the real festival floats.','Reserve the Takayama to Shirakawa-go and Shirakawa-go to Kanazawa buses on japanbusonline.com (fares about ¥2,900 each, half for kids). Day 8 is a Sunday and seats sell out.','Hotels: book a ryokan or hotel within a short walk of JR Takayama Station, with family or Japanese-style rooms (two rooms for 4 + 3).'],
+  days:[
+  {n:6,date:'2027-04-16',title:'Tokyo to Takayama',from:'ueno',base:'takayamast',hotel:'Takayama',steps:[
+   ['>','JR to Tokyo Station, Nozomi Shinkansen to Nagoya (1 h 40 min), then the Hida limited express from Nagoya to Takayama (2 h 20 min) along the Hida River gorge. Sit on the right side.'],
+   ['13:30','takayamast','Arrive. Drop bags at the hotel.'],
+   ['>','Walk 10 min.'],
+   ['14:00','sanmachi','Sanmachi Suji: dark wooden merchant houses, sake breweries (look for the cedar balls), Hida beef sushi on a cracker.'],
+   ['>','Walk 10 min north.'],
+   ['16:00','yataikaikan','Festival Floats Exhibition Hall: the giant carved floats of the spring festival.'],
+   ['>','Walk 15 min back.'],
+   ['18:30','takayamast','Dinner: Hida beef (grilled on a magnolia leaf, hoba miso).']]},
+  {n:7,date:'2027-04-17',title:'Takayama markets, folk village or mountains',from:'takayamast',base:'takayamast',hotel:'Takayama',steps:[
+   ['>','Walk 10 min.'],
+   ['07:30','miyagawa','Miyagawa Morning Market by the river: pickles, miso, sarubobo dolls, fruit.'],
+   ['>','Walk 5 min.'],
+   ['09:00','jinya','Takayama Jinya (old government house) and the second morning market in front.'],
+   ['>','Nohi bus 10 min from the bus center next to the station.'],
+   ['10:30','hidafolk','Hida Folk Village: thatched gassho houses by a pond. Kids can try old crafts. (Option: swap for the Shinhotaka Ropeway, 1 h 30 min by bus, double-decker gondola to snowy Alps views.)'],
+   ['>','Bus 10 min back.'],
+   ['14:00','sanmachi','Free afternoon in the old town: shops, sake tasting for the adults, onsen at the hotel.']]},
+  {n:8,date:'2027-04-18',title:'Shirakawa-go, then on to Kyoto',from:'takayamast',base:'kyotost',hotel:'Kyoto',steps:[
+   ['>','Reserved Nohi bus Takayama to Shirakawa-go, 50 min (about ¥2,900).'],
+   ['09:00','shirakawago','Shirakawa-go: steep thatched gassho farmhouses (UNESCO). Go inside Wada House.'],
+   ['>','Walk up 20 min, or the shuttle bus.'],
+   ['10:30','shiroyama','Shiroyama viewpoint: the classic photo over the whole village.'],
+   ['>','Reserved bus Shirakawa-go to Kanazawa, about 1 h 20 min.'],
+   ['14:00','omicho','Kanazawa: Omicho Market for seafood bowls (or a quick look at Kenroku-en garden).'],
+   ['>','Hokuriku Shinkansen Kanazawa to Tsuruga (about 50 min), then the Thunderbird to Kyoto (about 1 h 20 min).'],
+   ['18:30','kyotost','Arrive at Kyoto Station. Day 9 onward is unchanged.']]}]},
+ {id:'2', name:'Snow wall, Takayama and Shirakawa-go', short:'The big Alps trip',
+  swaps:'Replaces the 2 Hakone nights and 1 Kyoto night (Days 6 to 9). Kyoto shrinks to 3 full days (Days 10 to 12); move the Day 9 Kyoto icons to Day 10.',
+  tips:['The Tateyama Kurobe Alpine Route opens each year around 15 April (it opened on 15 April in 2025 and 2026). The snow corridor at Murodo can be 15 m high in late April. Check alpen-route.com for 2027 dates and fares, and book the Web tickets in advance.','It is about 0 °C and windy at Murodo (2,450 m): bring warm jackets, hats, gloves and sunglasses for everyone.','Send big bags from Tokyo to the Kyoto hotel by takkyubin on Day 5 evening. The Alpine Route has many transfers.','Day 7 is a Saturday, the busiest day. Start early.'],
+  days:[
+  {n:6,date:'2027-04-16',title:'Tokyo to Matsumoto and Omachi',from:'ueno',base:'omachi',hotel:'Shinano-Omachi',steps:[
+   ['>','JR to Shinjuku, Azusa limited express to Matsumoto, 2 h 40 min.'],
+   ['11:30','matsumotojo','Matsumoto Castle: the black "crow castle" with the Alps behind it. Climb the steep wooden stairs inside.'],
+   ['>','Walk 10 min.'],
+   ['13:30','matsumotost','Lunch: soba noodles. Then Nawate and Nakamachi streets (see below).'],
+   ['>','JR Oito Line Matsumoto to Shinano-Omachi, about 1 h.'],
+   ['17:00','omachi','Omachi Onsen area hotel: hot spring and an early night.']]},
+  {n:7,date:'2027-04-17',title:'The Alpine Route snow wall',from:'omachi',base:'toyamast',hotel:'Toyama',steps:[
+   ['>','Bus Shinano-Omachi to Ogizawa, 40 min. First buses about 7:00.'],
+   ['08:00','ogizawa','Electric bus through the Kanden Tunnel, 16 min.'],
+   ['08:30','kurobedam','Kurobe Dam: the 186 m dam wall and the views. Walk across the dam.'],
+   ['>','Kurobe Cable Car, Tateyama Ropeway (great views) and the trolleybus through Mt Tateyama, about 1 h 30 min with waits.'],
+   ['11:00','murodo','Murodo: walk the Yuki-no-Otani snow corridor between walls of snow, then lunch at Hotel Tateyama next to the station.'],
+   ['>','Highland bus Murodo to Bijodaira, 50 min, past Midagahara.'],
+   ['14:30','bijodaira','Cable car down to Tateyama, 7 min.'],
+   ['>','Toyama Chiho Railway Tateyama to Dentetsu-Toyama, about 1 h.'],
+   ['17:00','toyamast','Toyama. Dinner: Toyama Bay sushi (white shrimp, firefly squid in season).']]},
+  {n:8,date:'2027-04-18',title:'Toyama to Takayama',from:'toyamast',base:'takayamast',hotel:'Takayama',steps:[
+   ['>','JR Hida limited express from Toyama to Takayama, about 1 h 30 min.'],
+   ['10:30','takayamast','Leave bags at the hotel.'],
+   ['>','Walk 10 min.'],
+   ['11:00','sanmachi','Sanmachi Suji old town, Hida beef sushi, sake breweries.'],
+   ['>','Walk 10 min.'],
+   ['14:00','yataikaikan','Festival Floats Exhibition Hall.'],
+   ['>','Nohi bus 10 min.'],
+   ['15:30','hidafolk','Hida Folk Village.'],
+   ['>','Bus back, 10 min.'],
+   ['18:30','takayamast','Dinner: Hida beef.']]},
+  {n:9,date:'2027-04-19',title:'Morning market, Shirakawa-go, Kyoto',from:'takayamast',base:'kyotost',hotel:'Kyoto',steps:[
+   ['>','Walk 10 min.'],
+   ['07:00','miyagawa','Miyagawa Morning Market.'],
+   ['>','Reserved Nohi bus Takayama to Shirakawa-go, 50 min.'],
+   ['09:30','shirakawago','Shirakawa-go gassho village.'],
+   ['>','Walk up 20 min, or the shuttle bus.'],
+   ['11:00','shiroyama','Shiroyama viewpoint.'],
+   ['>','Reserved bus Shirakawa-go to Kanazawa, about 1 h 20 min.'],
+   ['14:00','omicho','Kanazawa: Omicho Market.'],
+   ['>','Hokuriku Shinkansen Kanazawa to Tsuruga (about 50 min), then the Thunderbird to Kyoto (about 1 h 20 min).'],
+   ['18:30','kyotost','Arrive in Kyoto. Day 10 onward is unchanged.']]}]}];
+STREETS.push(
+ {name:'Nawate-dori (Frog Street) and Nakamachi',city:'Matsumoto',links:['matsumotojo','matsumotost'],on:['alps2-6'],path:[[36.2348,137.9700],[36.2345,137.9720],[36.2325,137.9700],[36.2322,137.9725]],what:'Riverside lane of frog statues, snack stalls and toy shops, then Nakamachi\'s white-walled storehouses with craft and pottery shops.'},
+ {name:'Sanmachi Suji lanes',city:'Takayama',links:['sanmachi','jinya','yataikaikan'],market:false,on:['alps1-6','alps1-7','alps2-8'],path:[[36.1385,137.2605],[36.1400,137.2610],[36.1415,137.2605]],what:'Three lanes of Edo-era merchant houses: sake breweries, miso and pickle shops, Hida beef snacks, crafts.'},
+ {name:'Miyagawa riverside market',city:'Takayama',market:true,links:['miyagawa','yataikaikan'],on:['alps1-7','alps2-9'],path:[[36.1415,137.2600],[36.1445,137.2598]],what:'Daily morning market along the Miyagawa River, about 7:00 to 12:00: farmers, pickles, miso, sarubobo charms.'},
+ {name:'Omicho Market',city:'Kanazawa',market:true,links:['omicho','kanazawast'],on:['alps1-8','alps2-9'],path:[[36.5710,136.6555],[36.5720,136.6575]],what:'Kanazawa\'s 300-year-old covered market: crab, sweet shrimp and seafood rice bowls.'});
+
 const CITY = {tokyo:'Tokyo',hakone:'Hakone',kyoto:'Kyoto',osaka:'Osaka'};
-return {P,HOTELS,FOOD,DAYS,FUJI,WEATHER,CITY,STREETS};
+return {P,HOTELS,FOOD,DAYS,FUJI,WEATHER,CITY,STREETS,ALPS};
 })();
