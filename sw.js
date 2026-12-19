@@ -1,4 +1,4 @@
-const CACHE = 'jp27-v6';
+const CACHE = 'jp27-v7';
 const SHELL = ['./', 'index.html', 'app.js', 'plan.js', 'places.json', 'manifest.webmanifest', 'icon.svg',
   'vendor/leaflet.css', 'vendor/leaflet.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -6,7 +6,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  const tile = /arcgisonline|gsi\.go\.jp|tile\.openstreetmap/.test(u.host);
+  const tile = /arcgisonline|gsi\.go\.jp|tile\.openstreetmap|openrailwaymap/.test(u.host);
   if (tile) {
     e.respondWith(caches.open('jp27-tiles').then(async c => {
       const hit = await c.match(e.request);

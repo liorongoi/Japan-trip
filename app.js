@@ -27,10 +27,13 @@ const labels = L.layerGroup([
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:18, opacity:.85}),
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {maxZoom:19, maxNativeZoom:18})
 ]);
+const rail = L.tileLayer('https://{s}.tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png', {subdomains:'abc', maxZoom:19, maxNativeZoom:19, opacity:.9,
+  attribution:'Rail lines: <a href="https://www.openrailwaymap.org/" target="_blank" rel="noopener">OpenRailwayMap</a> (CC-BY-SA), data © OpenStreetMap contributors'});
 const base = store.get('base', 'Satellite (Esri)');
 const BASES = {'Satellite (Esri)':esri, 'Aerial photo (GSI Japan)':gsi, 'Street map (English)':osm};
 (BASES[base] || esri).addTo(map);
 if (store.get('labels', true)) labels.addTo(map);
+if (store.get('rail', true)) rail.addTo(map);
 
 let lastFit = null;
 const fit = (b, o) => { lastFit = [b, o]; map.fitBounds(b, o); };
@@ -40,7 +43,7 @@ const foodLayer = L.layerGroup();
 const sightLayer = L.layerGroup();
 const streetLayer = L.layerGroup();
 const districtLayer = L.layerGroup();
-const OVER = {'Road, rail and place labels':labels, 'Tokyo wards and neighbourhoods':districtLayer, 'Hotels':hotelLayer, 'Restaurants':foodLayer, 'All 178 researched sights':sightLayer, 'Shopping streets and walks':streetLayer};
+const OVER = {'Train and metro lines':rail, 'Road, rail and place labels':labels, 'Tokyo wards and neighbourhoods':districtLayer, 'Hotels':hotelLayer, 'Restaurants':foodLayer, 'All 178 researched sights':sightLayer, 'Shopping streets and walks':streetLayer};
 L.control.layers(BASES, OVER, {collapsed:true, position:'topright'}).addTo(map);
 
 /* Tokyo wards (dashed outlines) and neighbourhoods (circles), loaded when the layer is switched on */
@@ -63,7 +66,7 @@ map.on('overlayadd', e => { if (e.layer === districtLayer) { loadDistricts(); st
 map.on('overlayremove', e => { if (e.layer === districtLayer) store.set('districts', false); });
 if (store.get('districts', false)) { loadDistricts(); districtLayer.addTo(map); }
 map.on('baselayerchange', e => store.set('base', e.name));
-map.on('overlayadd overlayremove', e => { if (e.layer === labels) store.set('labels', e.type === 'overlayadd'); });
+map.on('overlayadd overlayremove', e => { if (e.layer === labels) store.set('labels', e.type === 'overlayadd'); if (e.layer === rail) store.set('rail', e.type === 'overlayadd'); });
 
 const icon = (html, cls, size) => L.divIcon({html, className:'', iconSize:[size, size], iconAnchor:[size/2, size/2]});
 const pinPop = (name, body, p) => `<div class="pop"><h3>${esc(name)}</h3>${body}<p><a href="${gdir(p)}" target="_blank" rel="noopener">Directions (transit)</a> · <a href="${gmap(p)}" target="_blank" rel="noopener">Google Maps</a></p></div>`;
