@@ -1,4 +1,4 @@
-const CACHE = 'jp27-v11';
+const CACHE = 'jp27-v12';
 const SHELL = ['./', 'index.html', 'app.js', 'plan.js', 'places.json', 'manifest.webmanifest', 'icon.svg',
   'vendor/leaflet.css', 'vendor/leaflet.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
