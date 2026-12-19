@@ -667,6 +667,35 @@ const STREETS = [
 ];
 
 
+/* Street food and sweet stops worth a detour of a few minutes: [name, lat, lng, what to get] */
+const SNACKS = [
+ ['Asakusa Kagetsudo',35.7135,139.7955,'Giant crispy melon-pan bun, warm from the oven, behind Senso-ji'],
+ ['Azuma kibi-dango, Nakamise',35.7125,139.7964,'Soft millet dumplings rolled in kinako, eaten standing at the stall'],
+ ['Ameyoko fruit sticks and kebabs',35.7095,139.7745,'Chilled melon and pineapple on a stick, cheap seafood bowls under the tracks'],
+ ['Niku no Suzuki, Yanaka Ginza',35.7275,139.7665,'Hot menchi-katsu (minced-meat croquette) for about ¥250'],
+ ['Marion Crepes, Takeshita Street',35.6710,139.7045,'The original Harajuku crepe, with a wall of plastic sample crepes'],
+ ['Shibuya Food Show (depachika)',35.6585,139.7020,'Basement food hall under Shibuya Station: sushi, gyoza, sweets to go'],
+ ['Satou menchi-katsu, Kichijoji',35.7040,139.5795,'Famous Kobe-beef croquettes; the line moves fast'],
+ ['Yamacho tamagoyaki, Tsukiji',35.6655,139.7705,'Sweet rolled omelette on a stick, ¥200'],
+ ['Odaiba Takoyaki Museum (Decks)',35.6290,139.7750,'Five famous Osaka takoyaki shops under one roof'],
+ ['Daily Chico, Nakano Broadway',35.7085,139.6655,'Eight-layer soft-serve tower'],
+ ['Komachi-dori snacks, Kamakura',35.3200,139.5520,'Purple sweet-potato soft serve, shirasu croquettes, rice crackers'],
+ ['Asahi tako-senbei, Enoshima',35.3005,139.4815,'A whole octopus pressed into a giant cracker'],
+ ['Owakudani black eggs',35.2441,139.0197,'Eggs boiled black in the volcanic spring; legend says each adds 7 years'],
+ ['Chanko nabe in Ryogoku',35.6960,139.7930,'Sumo wrestlers\' hot pot near the Kokugikan'],
+ ['Funabashiya kuzumochi, Kameido',35.7025,139.8205,'Jelly-like kuzumochi with black syrup by the wisteria shrine'],
+ ['Kagizen Yoshifusa, Gion',35.0035,135.7755,'Kuzukiri noodles in black sugar syrup, a Gion classic'],
+ ['Nishiki tako-tamago and soy doughnuts',35.0050,135.7640,'Candied baby octopus with a quail egg inside, tiny soy-milk doughnuts'],
+ ['Inari sushi and kitsune udon, Fushimi Inari',34.9675,135.7710,'Fox-shrine food: sweet tofu-pouch sushi at the stalls below the gate'],
+ ['Sannenzaka matcha and yatsuhashi',34.9965,135.7810,'Cinnamon rice-dough sweets, matcha soft serve on the slope to Kiyomizu'],
+ ['Arashiyama main street snacks',35.0150,135.6780,'Matcha soft serve, yuba (tofu skin) bites, croquettes near the bamboo grove'],
+ ['Nakatanidou mochi pounding, Nara',34.6820,135.8290,'Watch the high-speed mochi pounding show, then eat the warm yomogi mochi'],
+ ['Kukuru takoyaki, Dotonbori',34.6688,135.5020,'Big octopus-ball takoyaki by the Glico sign'],
+ ['Kuromon wagyu and seafood skewers',34.6652,135.5065,'Grilled wagyu, scallops and fresh fruit at the market stalls'],
+ ['Kushikatsu Daruma, Shinsekai',34.6520,135.5060,'Deep-fried skewers, no double-dipping in the sauce'],
+ ['Hanshin Umeda food hall',34.7015,135.4985,'Department-store basement: ikayaki squid pancakes and sweets'],
+ ['Tokyo Ramen Street',35.6800,139.7680,'Eight ramen shops in the Tokyo Station basement']];
+
 /* Japanese Alps versions (swap in instead of Hakone) */
 Object.assign(P, {
  nagoyast:['JR Nagoya Station',35.1709,136.8815,'t'], takayamast:['JR Takayama Station',36.1410,137.2510,'t'],
@@ -761,5 +790,5 @@ STREETS.push(
  {name:'Omicho Market',city:'Kanazawa',market:true,links:['omicho','kanazawast'],on:['alps1-8','alps2-9'],path:[[36.5710,136.6555],[36.5720,136.6575]],what:'Kanazawa\'s 300-year-old covered market: crab, sweet shrimp and seafood rice bowls.'});
 
 const CITY = {tokyo:'Tokyo',hakone:'Hakone',kyoto:'Kyoto',osaka:'Osaka'};
-return {P,HOTELS,FOOD,DAYS,FUJI,WEATHER,CITY,STREETS,ALPS};
+return {P,HOTELS,FOOD,DAYS,FUJI,WEATHER,CITY,STREETS,ALPS,SNACKS};
 })();
