@@ -614,12 +614,11 @@ const WEATHER = {
 /* Streets to stroll: shopping streets and lively lanes on or next to each day's route.
    on: which day options pass by them, as day number + option letter. path: start to end (approximate). */
 const STREETS = [
- {name:'Kobo-ichi flea market at To-ji',city:'Kyoto',market:true,links:['toji','kyotost'],on:['11A','11B'],path:[[34.9815,135.7465],[34.9805,135.7480],[34.9795,135.7495]],what:'Held only on the 21st of each month, so it falls on 21 Apr: about 1,000 stalls of antiques, old kimono, ceramics, plants and street food around To-ji\'s five-storey pagoda, from about 5:00.'},
+ {name:'Kobo-ichi flea market at To-ji',city:'Kyoto',market:true,links:['toji'],on:['11A','11B'],path:[[34.9815,135.7465],[34.9805,135.7480],[34.9795,135.7495]],what:'Held only on the 21st of each month, so it falls on 21 Apr: about 1,000 stalls of antiques, old kimono, ceramics, plants and street food around To-ji\'s five-storey pagoda, from about 5:00.'},
  {name:'Toyosu Senkyaku Banrai market street',city:'Toyosu',market:true,links:['teamlab','toyosu'],on:['5A'],path:[[35.6462,139.7838],[35.6450,139.7856]],what:'Edo-style food market street next to Toyosu Market: sushi, grilled seafood, a hot-spring foot bath.'},
- {name:'Kamakura farmers market (Renbai)',city:'Kamakura',market:true,links:['kamakura'],on:['4C'],path:[[35.3182,139.5506],[35.3185,139.5512]],what:'Small daily market of local farmers by Kamakura Station, plus a famous bakery stall inside.'},
  {name:'Nakamise-dori and Denboin-dori',links:['sensoji'],city:'Asakusa',on:['1A','2A','2B'],path:[[35.7111,139.7964],[35.7139,139.7966],[35.7125,139.7966],[35.7124,139.7935]],what:'Senso-ji\'s 250 m souvenir lane (ningyo-yaki cakes, fans, rice crackers), then Edo-style shop fronts on Denboin-dori.'},
  {name:'Kappabashi-dori',links:['kappabashi','sensoji'],city:'Asakusa',on:['2A'],path:[[35.7085,139.7884],[35.7165,139.7888]],what:'Kitchen town: Japanese knives, plastic food samples, chopsticks, ceramics. Shops close on Sundays.'},
- {name:'Ameyoko',links:['ueno','uenopark'],market:true,city:'Ueno',on:['1A','1B','2C'],path:[[35.7083,139.7741],[35.7120,139.7752]],what:'Market street under the train tracks: fruit on sticks, snacks, sneakers, cosmetics, cheap street food.'},
+ {name:'Ameyoko',links:['uenopark'],market:true,city:'Ueno',on:['1A','1B','2C'],path:[[35.7083,139.7741],[35.7120,139.7752]],what:'Market street under the train tracks: fruit on sticks, snacks, sneakers, cosmetics, cheap street food.'},
  {name:'Yanaka Ginza and Yuyake Dandan steps',links:['yanaka','nezu'],city:'Yanaka',on:['2C'],path:[[35.7280,139.7672],[35.7276,139.7658],[35.7271,139.7645]],what:'Old-Tokyo shopping lane: croquettes, sweets, craft shops, cat figures on the roofs.'},
  {name:'Akihabara Chuo-dori (Electric Town)',links:['akiba'],city:'Akihabara',on:['2A','2C'],path:[[35.6968,139.7713],[35.7030,139.7714]],what:'Arcades, anime and figure shops, retro games, gacha halls. Pedestrian-only on Sunday afternoons.'},
  {name:'Takeshita-dori',links:['meiji','takeshita'],city:'Harajuku',on:['3A'],path:[[35.6714,139.7026],[35.6705,139.7066]],what:'Teen fashion, crepes, rainbow candy floss, purikura photo booths.'},
@@ -674,7 +673,6 @@ const SNACKS = [
  ['Ameyoko fruit sticks and kebabs',35.7095,139.7745,'Chilled melon and pineapple on a stick, cheap seafood bowls under the tracks'],
  ['Niku no Suzuki, Yanaka Ginza',35.7275,139.7665,'Hot menchi-katsu (minced-meat croquette) for about ¥250'],
  ['Marion Crepes, Takeshita Street',35.6710,139.7045,'The original Harajuku crepe, with a wall of plastic sample crepes'],
- ['Shibuya Food Show (depachika)',35.6585,139.7020,'Basement food hall under Shibuya Station: sushi, gyoza, sweets to go'],
  ['Satou menchi-katsu, Kichijoji',35.7040,139.5795,'Famous Kobe-beef croquettes; the line moves fast'],
  ['Yamacho tamagoyaki, Tsukiji',35.6655,139.7705,'Sweet rolled omelette on a stick, ¥200'],
  ['Odaiba Takoyaki Museum (Decks)',35.6290,139.7750,'Five famous Osaka takoyaki shops under one roof'],
@@ -693,16 +691,6 @@ const SNACKS = [
  ['Kukuru takoyaki, Dotonbori',34.6688,135.5020,'Big octopus-ball takoyaki by the Glico sign'],
  ['Kuromon wagyu and seafood skewers',34.6652,135.5065,'Grilled wagyu, scallops and fresh fruit at the market stalls'],
  ['Kushikatsu Daruma, Shinsekai',34.6520,135.5060,'Deep-fried skewers, no double-dipping in the sauce'],
- ['Hanshin Umeda food hall',34.7015,135.4985,'Department-store basement: ikayaki squid pancakes and sweets'],
- ['Tokyo Ramen Street',35.6800,139.7680,'Eight ramen shops in the Tokyo Station basement'],
- ['Ekibenya Matsuri, Tokyo Station',35.6807,139.7668,'Station market inside the gates: 150+ kinds of ekiben (train bento) from all over Japan. Buy lunch here before the Shinkansen','Station market'],
- ['Gransta Tokyo',35.6815,139.7665,'Food and sweets market inside Tokyo Station: Tokyo Banana, fresh-baked pastries, bento','Station market'],
- ['ecute Ueno',35.7137,139.7768,'Market inside JR Ueno Station: panda-shaped bakery treats, bento, Japanese sweets','Station market'],
- ['Kyoto Station: Porta and the Isetan food floor',34.9860,135.7585,'Underground market and department-store food hall: yatsuhashi, matcha sweets, Kyoto pickles, ekiben for the train','Station market'],
- ['Shin-Osaka Station ekimarche',34.7333,135.5000,'Station market by the Shinkansen gates: 551 Horai pork buns, takoyaki, Osaka ekiben','Station market'],
- ['Hankyu Umeda food hall',34.7045,135.4985,'Huge department-store basement market next to Osaka Station: sweets, sushi, deli','Station market'],
- ['Odawara Station ekiben and kamaboko',35.2564,139.1553,'Station shops with Odawara kamaboko (fish cake) and local bento','Station market'],
- ['Kanazawa Station Anto market',36.5780,136.6475,'Station market: gold-leaf sweets, seafood bento, sake','Station market'],
 ];
 
 /* Japanese Alps versions (swap in instead of Hakone) */
@@ -796,7 +784,7 @@ STREETS.push(
  {name:'Nawate-dori (Frog Street) and Nakamachi',city:'Matsumoto',links:['matsumotojo','matsumotost'],on:['alps2-6'],path:[[36.2348,137.9700],[36.2345,137.9720],[36.2325,137.9700],[36.2322,137.9725]],what:'Riverside lane of frog statues, snack stalls and toy shops, then Nakamachi\'s white-walled storehouses with craft and pottery shops.'},
  {name:'Sanmachi Suji lanes',city:'Takayama',links:['sanmachi','jinya','yataikaikan'],market:false,on:['alps1-6','alps1-7','alps2-8'],path:[[36.1385,137.2605],[36.1400,137.2610],[36.1415,137.2605]],what:'Three lanes of Edo-era merchant houses: sake breweries, miso and pickle shops, Hida beef snacks, crafts.'},
  {name:'Miyagawa riverside market',city:'Takayama',market:true,links:['miyagawa','yataikaikan'],on:['alps1-7','alps2-9'],path:[[36.1415,137.2600],[36.1445,137.2598]],what:'Daily morning market along the Miyagawa River, about 7:00 to 12:00: farmers, pickles, miso, sarubobo charms.'},
- {name:'Omicho Market',city:'Kanazawa',market:true,links:['omicho','kanazawast'],on:['alps1-8','alps2-9'],path:[[36.5710,136.6555],[36.5720,136.6575]],what:'Kanazawa\'s 300-year-old covered market: crab, sweet shrimp and seafood rice bowls.'});
+ {name:'Omicho Market',city:'Kanazawa',market:true,links:['omicho'],on:['alps1-8','alps2-9'],path:[[36.5710,136.6555],[36.5720,136.6575]],what:'Kanazawa\'s 300-year-old covered market: crab, sweet shrimp and seafood rice bowls.'});
 
 const CITY = {tokyo:'Tokyo',hakone:'Hakone',kyoto:'Kyoto',osaka:'Osaka'};
 return {P,HOTELS,FOOD,DAYS,FUJI,WEATHER,CITY,STREETS,ALPS,SNACKS};
