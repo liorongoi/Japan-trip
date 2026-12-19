@@ -330,16 +330,16 @@ $('locate').addEventListener('click', () => {
 
 /* Food on the way: restaurants and street-food stops near the day's stops and stations */
 function eatsNear(R) {
-  const spots = [...R.stops.map(s => s.ll), ...R.legs.filter(g => g.mode === 'ride').flatMap(g => [g.pts[0], g.pts[g.pts.length - 1]])];
+  const spots = [...R.stops.map(s => s.ll), ...R.legs.flatMap(g => g.pts)];
   const near = ll => Math.min(...spots.map(p => dist(p, ll)));
   const nearName = ll => { let best = null, bd = 1e9; for (const s of R.stops) { const d = dist(s.ll, ll); if (d < bd) { bd = d; best = s.name; } } return best; };
   const out = [];
   for (const r of FOOD) { const ll = [r.lat, r.lng], d = near(ll); if (d < 700) out.push({name:r.name, ll, what:r.what + '. ' + r.why, d, by:nearName(ll), kind:'Restaurant'}); }
-  for (const sn of T.SNACKS || []) { const ll = [sn[1], sn[2]], d = near(ll); if (d < 600) out.push({name:sn[0], ll, what:sn[3], d, by:nearName(ll), kind:'Street food'}); }
-  return out.sort((a, b) => a.d - b.d).slice(0, 8);
+  for (const sn of T.SNACKS || []) { const ll = [sn[1], sn[2]], d = near(ll); if (d < 600) out.push({name:sn[0], ll, what:sn[3], d, by:nearName(ll), kind:sn[4] || 'Street food'}); }
+  return out.sort((a, b) => (a.kind === 'Station market') - (b.kind === 'Station market') || a.d - b.d).slice(0, 10);
 }
 function drawEats(eats, layer) {
-  for (const e of eats) L.marker(e.ll, {icon:icon(`<div class="eat">${e.kind === 'Restaurant' ? '🍱' : '🍡'}</div>`, '', 26), zIndexOffset:500})
+  for (const e of eats) L.marker(e.ll, {icon:icon(`<div class="eat">${e.kind === 'Restaurant' ? '🍱' : e.kind === 'Station market' ? '🏮' : '🍡'}</div>`, '', 26), zIndexOffset:500})
     .bindTooltip(esc(e.name.length > 24 ? e.name.slice(0, 23) + '…' : e.name), {direction:'right', className:'lbl eatl', offset:[12, 0]})
     .bindPopup(pinPop(e.name, `<p><b>${e.kind}</b> · ${Math.round(e.d / 75) || 1} min walk from ${esc(e.by || 'the route')}</p><p>${esc(e.what)}</p>`, {name:e.name, lat:e.ll[0], lng:e.ll[1]})).addTo(layer);
 }
@@ -370,7 +370,7 @@ function drawRoute(steps, streets, startKey, endKey) {
 function strip(cur) {
   return `<div class="strip" id="strip">${T.DAYS.map(d => `<a href="#day-${d.n}" aria-current="${d.n === cur}" class="${d.fuji ? 'fj' : ''}"><b>${d.n}</b><small>${fmt(d.date).replace(' Apr','')}</small></a>`).join('')}</div>`;
 }
-const eatsHtml = eats => !eats || !eats.length ? '' : `<div class="sec"><h3 class="s">🍡 Eat along the way</h3><p class="lead">Restaurants and street-food stops within a few minutes' walk of today's stops and stations. Tap 🍱 / 🍡 on the map.</p>${eats.map(e => `<div class="card eatc"><h4>${e.kind === 'Restaurant' ? '🍱' : '🍡'} ${esc(e.name)}</h4><div class="meta">${e.kind} · ${Math.round(e.d / 75) || 1} min walk from ${esc(e.by || 'the route')}</div><p>${esc(e.what)}</p><div class="links"><a href="${gdir({lat:e.ll[0], lng:e.ll[1]}).replace('transit', 'walking')}" target="_blank" rel="noopener">Walk there</a></div></div>`).join('')}</div>`;
+const eatsHtml = eats => !eats || !eats.length ? '' : `<div class="sec"><h3 class="s">🍡 Eat along the way</h3><p class="lead">Restaurants, street food and station markets within a few minutes' walk of today's stops and stations. Tap 🍱 / 🍡 / 🏮 on the map.</p>${eats.map(e => `<div class="card eatc"><h4>${e.kind === 'Restaurant' ? '🍱' : e.kind === 'Station market' ? '🏮' : '🍡'} ${esc(e.name)}</h4><div class="meta">${e.kind} · ${Math.round(e.d / 75) || 1} min walk from ${esc(e.by || 'the route')}</div><p>${esc(e.what)}</p><div class="links"><a href="${gdir({lat:e.ll[0], lng:e.ll[1]}).replace('transit', 'walking')}" target="_blank" rel="noopener">Walk there</a></div></div>`).join('')}</div>`;
 const MOTIF = {tokyo:{k:'東京', line:'Neon towers, quiet shrines and the old lanes of Edo'}, hakone:{k:'箱根', line:'Hot springs, volcanic valleys and Fuji over the lake'},
  kyoto:{k:'京都', line:'A thousand temples, vermilion gates and lantern-lit Gion'}, osaka:{k:'大阪', line:'Kuidaore: eat until you drop, under the neon of Dotonbori'}};
 function stepRows(steps) {

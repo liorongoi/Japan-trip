@@ -694,7 +694,16 @@ const SNACKS = [
  ['Kuromon wagyu and seafood skewers',34.6652,135.5065,'Grilled wagyu, scallops and fresh fruit at the market stalls'],
  ['Kushikatsu Daruma, Shinsekai',34.6520,135.5060,'Deep-fried skewers, no double-dipping in the sauce'],
  ['Hanshin Umeda food hall',34.7015,135.4985,'Department-store basement: ikayaki squid pancakes and sweets'],
- ['Tokyo Ramen Street',35.6800,139.7680,'Eight ramen shops in the Tokyo Station basement']];
+ ['Tokyo Ramen Street',35.6800,139.7680,'Eight ramen shops in the Tokyo Station basement'],
+ ['Ekibenya Matsuri, Tokyo Station',35.6807,139.7668,'Station market inside the gates: 150+ kinds of ekiben (train bento) from all over Japan. Buy lunch here before the Shinkansen','Station market'],
+ ['Gransta Tokyo',35.6815,139.7665,'Food and sweets market inside Tokyo Station: Tokyo Banana, fresh-baked pastries, bento','Station market'],
+ ['ecute Ueno',35.7137,139.7768,'Market inside JR Ueno Station: panda-shaped bakery treats, bento, Japanese sweets','Station market'],
+ ['Kyoto Station: Porta and the Isetan food floor',34.9860,135.7585,'Underground market and department-store food hall: yatsuhashi, matcha sweets, Kyoto pickles, ekiben for the train','Station market'],
+ ['Shin-Osaka Station ekimarche',34.7333,135.5000,'Station market by the Shinkansen gates: 551 Horai pork buns, takoyaki, Osaka ekiben','Station market'],
+ ['Hankyu Umeda food hall',34.7045,135.4985,'Huge department-store basement market next to Osaka Station: sweets, sushi, deli','Station market'],
+ ['Odawara Station ekiben and kamaboko',35.2564,139.1553,'Station shops with Odawara kamaboko (fish cake) and local bento','Station market'],
+ ['Kanazawa Station Anto market',36.5780,136.6475,'Station market: gold-leaf sweets, seafood bento, sake','Station market'],
+];
 
 /* Japanese Alps versions (swap in instead of Hakone) */
 Object.assign(P, {
