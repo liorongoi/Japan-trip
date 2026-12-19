@@ -500,7 +500,7 @@ function infoView() {
   panel.innerHTML = `<div class="sec"><h2 class="t">Trip info</h2>
    <p class="lead">7 travellers · Lufthansa Tel Aviv to Narita, landing Sun 11 Apr at 09:00 · home Wed 28 Apr · Golden Week starts the day after.</p>
    <h3 class="s">Mt Fuji forecast</h3>
-   <p class="lead">The Fuji day floats onto any day with a green dot (days 2, 3, 5, 7, 16, 17). Check <a href="https://isfujivisible.com/" target="_blank" rel="noopener">isfujivisible.com</a> (1 to 10 score, 10 days ahead, Kawaguchiko and Hakone sides) or <a href="http://fuji-san.info" target="_blank" rel="noopener">fuji-san.info</a> (hourly). Mornings are clearest.</p>
+   <p class="lead">The Fuji day floats onto any day with a green dot (days 2, 3, 5, 7, 15, 16, 17). Check <a href="https://isfujivisible.com/" target="_blank" rel="noopener">isfujivisible.com</a> (1 to 10 score, 10 days ahead, Kawaguchiko and Hakone sides) or <a href="http://fuji-san.info" target="_blank" rel="noopener">fuji-san.info</a> (hourly). Mornings are clearest.</p>
    <h3 class="s">Booking dates (Japan time)</h3>
    <table><tr><th>When</th><th>What</th></tr>
     <tr><td class="nw">Now</td><td>Hotels and the Hakone ryokan; Harry Potter Studio Tour</td></tr>
@@ -520,7 +520,7 @@ function infoView() {
    • <b>Rail pass:</b> the national JR Pass (¥50,000 for 7 days) doesn't pay off on this route; buy single tickets. Get the Hakone Freepass at Odawara.<br>
    • <b>Taxis:</b> 7 people need two taxis; in Kyoto two taxis often cost about the same as 7 bus fares.</p>
    <h3 class="s">Shopping and tax-free</h3>
-   <p>Outlets: Gotemba (Hakone day), Rinku (Osaka, Day 15), Shisui (next to Narita, Day 18). Bring passports. Since 1 Nov 2026 the tax is refunded at the airport after customs checks the goods, so keep them unused in carry-on and leave extra time at Narita.</p>
+   <p>Outlets: Gotemba (Hakone day), Rinku (Osaka, Day 14), Shisui (next to Narita, Day 18). Bring passports. Since 1 Nov 2026 the tax is refunded at the airport after customs checks the goods, so keep them unused in carry-on and leave extra time at Narita.</p>
    <h3 class="s">Emergency</h3>
    <p>Police <b>110</b> · Ambulance and fire <b>119</b> · Japan Visitor Hotline (24 h, English) <b>050-3816-2787</b></p>
    <h3 class="s">The map</h3>

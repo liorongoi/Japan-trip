@@ -42,6 +42,14 @@ const P = {
  gundam:['Odaiba Gundam (DiverCity)',35.6251,139.7756,'s'],
  tsukiji:['Tsukiji Outer Market',35.6654,139.7707,'f'],
  kamakura:['Kamakura Great Buddha',35.3167,139.5358,'s'],
+ kitakamakura:['Kita-Kamakura Station',35.3370,139.5466,'t'],
+ zeniarai:['Zeniarai Benten (money-washing shrine)',35.3262,139.5418,'s'],
+ takao:['Takaosanguchi Station and cable car',35.6325,139.2700,'t'],
+ yakuoin:['Yakuo-in temple, Mt Takao',35.6262,139.2490,'s'],
+ takaosummit:['Mt Takao summit (599 m)',35.6251,139.2437,'s'],
+ showakinen:['Showa Kinen Park (cycling)',35.7095,139.3985,'s'],
+ amazake:['Amazake-chaya teahouse, old Tokaido stone road',35.2068,139.0400,'s'],
+ daikakuji:['Daikaku-ji and Osawa Pond',35.0283,135.6780,'s'],
  hasedera:['Hase-dera Temple',35.3125,139.5332,'s'],
  enoshima:['Enoshima Island',35.2995,139.4800,'s'],
  nikko:['Nikko Toshogu',36.7580,139.5988,'s'],
@@ -164,7 +172,7 @@ const HOTELS = [
   {"k": "h_okada", "name": "Hotel Okada", "lat": 35.2268, "lng": 139.0945, "type": "Onsen resort", "walk": "15 min walk or free shuttle from Hakone-Yumoto Station", "rooms": "Large Japanese-style rooms for 5 to 6; big onsen and a seasonal outdoor pool. Popular with families.", "checked": false, "more": true, "reviews": [{"site": "Booking sites", "score": "8.8/10", "count": 3431, "url": "https://www.google.com/search?q=Hotel+Okada+reviews"}], "url": "https://www.google.com/search?q=Hotel+Okada"},
   {"k": "h_yutowa", "name": "Hakone Yutowa", "lat": 35.2468, "lng": 139.0504, "type": "Onsen hotel", "walk": "3 min to Koen-shimo (cable car), 10 min to Gora Station", "rooms": "Rooms for 4 with beds and tatami areas; buffet dinner. On the Hakone loop route.", "checked": false, "more": true, "reviews": [{"site": "Booking sites", "score": "9.2/10", "count": 4477, "url": "https://www.google.com/search?q=Hakone+Yutowa+reviews"}], "url": "https://www.google.com/search?q=Hakone+Yutowa"},
   {"k": "h_fujiya_miyanoshita", "name": "The Fujiya Hotel", "lat": 35.2395, "lng": 139.0717, "type": "Historic onsen hotel (1878)", "walk": "7 min to Miyanoshita Station (Hakone Tozan line)", "rooms": "Classic rooms, onsen water in every bathroom; the building and gardens are a sight in themselves.", "checked": false, "more": true, "reviews": [{"site": "Booking sites", "score": "9.1/10", "count": 3848, "url": "https://www.google.com/search?q=The+Fujiya+Hotel+reviews"}], "url": "https://www.google.com/search?q=The+Fujiya+Hotel"}]},
- {stay:'Kyoto, 18 to 23 Apr (5 nights)', base:'Kyoto Station', why:'Every day trip leaves from here: JR to Inari, Arashiyama, Uji, Nara, Himeji; Kintetsu to Nara; buses to Gion.', list:[
+ {stay:'Kyoto, 18 to 22 Apr (4 nights)', base:'Kyoto Station', why:'Every day trip leaves from here: JR to Inari, Arashiyama, Uji, Nara, Himeji; Kintetsu to Nara; buses to Gion.', list:[
   {k:'h_granvia_k',name:'Hotel Granvia Kyoto',lat:34.9858,lng:135.7588,type:'Station hotel',walk:'Inside Kyoto Station',rooms:'Granvia Family room 62 m², four beds plus an extra bed for a fifth guest. Add one twin for the other 2.',checked:true,reviews:[{"site": "Tripadvisor", "score": "4.4/5", "count": 3838, "url": "https://www.tripadvisor.com/Hotel_Review-d1071189"}, {"site": "Hotels.com", "score": "9.4/10", "count": 1831, "url": "https://au.hotels.com/ho160944/hotel-granvia-kyoto-kyoto-japan"}, {"site": "Trip.com", "score": "9.3/10", "count": 607, "url": "https://uk.trip.com/hotels/kyoto-hotel-detail-993497/hotel-granvia-kyoto/review.html"}],url:'https://thejapanode.com/guides/best-family-hotels-kyoto'},
   {k:'h_mimaru_kyoto',name:'MIMARU Kyoto Station',lat:34.9836,lng:135.7603,type:'Apartment hotel',walk:'2 min to the Hachijo East Exit',rooms:'Family Apartment 40 m² (2 singles and a bunk), kitchen. Two apartments for 7.',checked:true,reviews:[{"site": "Hotels.com", "score": "9.8/10", "count": 467, "url": "https://hotels.com/ho1154910944/mimaru-kyoto-station-kyoto-japan"}, {"site": "Trip.com", "score": "9.7/10", "count": 48, "url": "https://ph.trip.com/hotels/kyoto-hotel-detail-40694354/mimaru-kyoto-station"}],url:'https://mimaruhotels.com/en/destination/kyoto/'},
   {k:'h_vischio',name:'Hotel Vischio Kyoto by Granvia',lat:34.9840,lng:135.7570,type:'Station hotel',walk:'South side of Kyoto Station',rooms:'Family Room 39.5 m² with 4 beds.',checked:true,reviews:[{"site": "Hotels.com", "score": "9.4/10", "count": 1536, "url": "https://www.hotels.com/ho992708000/hotel-vischio-kyoto-by-granvia-kyoto-japan/"}, {"site": "Trip.com", "score": "9.5/10", "count": 1039, "url": "https://au.trip.com/hotels/kyoto-hotel-detail-25098068/hotel-vischio-kyoto-by-granvia"}],url:'https://thejapanode.com/guides/best-family-hotels-kyoto'},
@@ -173,14 +181,14 @@ const HOTELS = [
   {"k": "h_emion", "name": "Hotel Emion Kyoto", "lat": 34.9935, "lng": 135.7433, "type": "Resort-style city hotel", "walk": "3 min to JR Tambaguchi (one stop to Kyoto Station), 15 min walk to Kyoto Station", "rooms": "Rooms for 4 to 6 with bunk or Japanese-style areas; next to the Kyoto Aquarium and Umekoji Park.", "checked": false, "more": true, "reviews": [{"site": "Booking sites", "score": "9.6/10", "count": 3006, "url": "https://www.google.com/search?q=Hotel+Emion+Kyoto+reviews"}], "url": "https://www.google.com/search?q=Hotel+Emion+Kyoto"},
   {"k": "h_blossom", "name": "THE BLOSSOM KYOTO", "lat": 34.9912, "lng": 135.7597, "type": "Upper business hotel", "walk": "4 min to Kyoto Station (north side)", "rooms": "Rooms for 3 to 4 and a large rooftop bath.", "checked": false, "more": true, "reviews": [{"site": "Booking sites", "score": "9.6/10", "count": 3405, "url": "https://www.google.com/search?q=THE+BLOSSOM+KYOTO+reviews"}], "url": "https://www.google.com/search?q=THE+BLOSSOM+KYOTO"},
   {"k": "h_kyoto_tokyu", "name": "Kyoto Tokyu Hotel", "lat": 34.9966, "lng": 135.7505, "type": "Full-service hotel", "walk": "5 min to Gojo (subway), 15 min walk to Kyoto Station", "rooms": "Roomy twins and triples; across from Nishi Hongan-ji. Direct airport and Gion buses outside.", "checked": false, "more": true, "reviews": [{"site": "Booking sites", "score": "8.7/10", "count": 2152, "url": "https://www.google.com/search?q=Kyoto+Tokyu+Hotel+reviews"}], "url": "https://www.google.com/search?q=Kyoto+Tokyu+Hotel"}]},
- {stay:'Osaka, 23 to 26 Apr (3 nights)', base:'Osaka / Umeda Station', why:'15 min to Universal Studios, 4 min to Shin-Osaka for the Shinkansen to Tokyo, 30 min to Kyoto, subway to Namba.', list:[
+ {stay:'Osaka, 22 to 25 Apr (3 nights)', base:'Osaka / Umeda Station', why:'15 min to Universal Studios, 4 min to Shin-Osaka for the Shinkansen to Tokyo, 30 min to Kyoto, subway to Namba.', list:[
   {k:'h_granvia_o',name:'Hotel Granvia Osaka',lat:34.7020,lng:135.4958,type:'Station hotel',walk:'Inside JR Osaka Station',rooms:'Ask for family or deluxe triple rooms. Sizes not checked yet.',checked:false,reviews:[{"site": "Hotels.com", "score": "8.8/10", "count": null, "url": "https://in.hotels.com/ho160945/hotel-granvia-osaka-osaka-japan"}, {"site": "Trip.com", "score": "9.1/10", "count": 4101, "url": "https://ca.trip.com/hotels/osaka-hotel-detail-480887/hotel-granvia-osaka/"}],url:'https://www.google.com/search?q=Hotel+Granvia+Osaka+family+room'},
   {k:'h_respire',name:'Hotel Hankyu RESPIRE Osaka',lat:34.7045,lng:135.4950,type:'Modern hotel',walk:'About 3 min to JR Osaka (Grand Front)',rooms:'Ask for the larger triple or quad rooms. Sizes not checked yet.',checked:false,reviews:[{"site": "Hotels.com", "score": "9.2/10", "count": 5672, "url": "https://hotels.com/ho1149210464/hotel-hankyu-respire-osaka-osaka-japan"}, {"site": "Trip.com", "score": "9.2/10", "count": 3944, "url": "https://uk.trip.com/hotels/osaka-hotel-detail-37082416/hotel-hankyu-respire-osaka"}],url:'https://www.google.com/search?q=Hotel+Hankyu+RESPIRE+Osaka+rooms'},
   {k:'h_mimaru_namba',name:'MIMARU Osaka Namba Station',lat:34.6640,lng:135.5012,type:'Apartment hotel',walk:'Near Namba Station',rooms:'Apartments for 4 to 8. Best for Dotonbori nights and Rinku outlets; one extra change for Universal.',checked:false,reviews:[{"site": "Hotels.com", "score": "9.6/10", "count": 443, "url": "https://nz.hotels.com/ho2468691392/mimaru-osaka-namba-station-osaka-japan"}, {"site": "Trip.com", "score": "9.4/10", "count": 262, "url": "https://ae.trip.com/hotels/osaka-hotel-detail-94176886/mimaru-osaka-namba-station"}],url:'https://mimaruhotels.com/en/destination/kyoto/'},
   {"k": "h_candeo_tower", "name": "Candeo Hotels Osaka The Tower", "lat": 34.6988, "lng": 135.5038, "type": "Upper business hotel", "walk": "5 min to Higashi-Umeda (subway), 10 min to JR Osaka", "rooms": "Rooms 25 m² and up, rooftop sky spa. Central Umeda without the station crowds.", "checked": false, "more": true, "reviews": [{"site": "Booking sites", "score": "9.2/10", "count": 19907, "url": "https://www.google.com/search?q=Candeo+Hotels+Osaka+The+Tower+reviews"}], "url": "https://www.google.com/search?q=Candeo+Hotels+Osaka+The+Tower"},
   {"k": "h_universal_port", "name": "Hotel Universal Port", "lat": 34.6668, "lng": 135.4372, "type": "USJ partner hotel", "walk": "3 min to JR Universal City", "rooms": "Family rooms for 4 to 5, themed rooms; walk to Universal Studios on the morning of the USJ day.", "checked": false, "more": true, "reviews": [{"site": "Booking sites", "score": "9.0/10", "count": 6076, "url": "https://www.google.com/search?q=Hotel+Universal+Port+reviews"}], "url": "https://www.google.com/search?q=Hotel+Universal+Port"},
   {"k": "h_eslead_nipponbashi", "name": "ESLEAD HOTEL Osaka Nipponbashi", "lat": 34.663, "lng": 135.5065, "type": "Apartment hotel", "walk": "5 min to Nipponbashi (Sennichimae and Sakaisuji lines)", "rooms": "Apartments with a kitchen and washer; 10 min walk to Dotonbori and Kuromon market. Book two.", "checked": false, "more": true, "reviews": [{"site": "Booking sites", "score": "9.1/10", "count": 2881, "url": "https://www.google.com/search?q=ESLEAD+HOTEL+Osaka+Nipponbashi+reviews"}], "url": "https://www.google.com/search?q=ESLEAD+HOTEL+Osaka+Nipponbashi"}]},
- {stay:'Tokyo, 26 to 28 Apr (2 nights)', base:'Tokyo Station east side', why:'Shinkansen arrives at Tokyo Station; Narita Express leaves from it on the last day.', list:[
+ {stay:'Tokyo, 25 to 28 Apr (3 nights)', base:'Tokyo Station east side', why:'Shinkansen arrives at Tokyo Station; Narita Express leaves from it on the last day.', list:[
   {k:'h_mimaru_tse',name:'MIMARU Tokyo Station East',lat:35.6760,lng:139.7790,type:'Apartment hotel',walk:'2 min to Hatchobori (JR Keiyo and Hibiya lines), one stop from Tokyo Station',rooms:'Apartments for 4 to 8.',checked:false,reviews:[{"site": "Hotels.com", "score": "9.4/10", "count": 384, "url": "https://th.hotels.com/en/ho2468637312/mimaru-tokyo-station-east-tokyo-japan"}, {"site": "Trip.com", "score": "8.8/10", "count": 45, "url": "https://uk.trip.com/hotels/tokyo-hotel-detail-92435119/mimaru-tokyo-station-east"}],url:'https://mimaruhotels.com/en/destination/tokyo/'},
   {k:'h_mimaru_hatchobori',name:'MIMARU Tokyo Hatchobori',lat:35.6745,lng:139.7770,type:'Apartment hotel',walk:'2 min to Hatchobori Station',rooms:'Apartments for 4 to 8.',checked:false,reviews:[{"site": "Hotels.com", "score": "9.6/10", "count": 685, "url": "https://www.hotels.com/ho997744256/mimaru-tokyo-hatchobori-tokyo-japan/"}, {"site": "Trip.com", "score": "9.2/10", "count": 115, "url": "https://uk.trip.com/hotels/tokyo-hotel-detail-25195209/mimaru-tokyo-hatchobori"}],url:'https://mimaruhotels.com/en/destination/tokyo/'},
   {k:'h_metropolitan',name:'Hotel Metropolitan Tokyo Marunouchi',lat:35.6820,lng:139.7690,type:'Station hotel',walk:'At Tokyo Station, Nihonbashi exit',rooms:'Ask for the larger twin rooms. Sizes not checked yet.',checked:false,reviews:[{"site": "Hotels.com", "score": "9.4/10", "count": 2176, "url": "https://au.hotels.com/ho256266/hotel-metropolitan-tokyo-marunouchi-tokyo-japan"}, {"site": "Trip.com", "score": "9.2/10", "count": 741, "url": "https://uk.trip.com/hotels/tokyo-hotel-detail-1330921/hotel-metropolitan-tokyo-marunouchi"}],url:'https://www.google.com/search?q=Hotel+Metropolitan+Tokyo+Marunouchi'},
@@ -404,7 +412,14 @@ const DAYS = [
  {k:'C',name:'Slow Sengokuhara',fit:'Rest day',steps:[
   ['10:00','littleprince','Little Prince Museum.'],
   ['12:00','pola','Pola Museum of Art and its forest trail.'],
-  ['15:00','h_hanaori','Afternoon onsen at the hotel.']]}]},
+  ['15:00','h_hanaori','Afternoon onsen at the hotel.']]},
+ {k:'D',name:'Outdoors: old road and the lake',fit:'Active day, kids 10 and up',steps:[
+  ['>','Bus to Hatajuku, about 20 min (Freepass).'],
+  ['09:00','amazake','Walk the old Tokaido stone road uphill through cedar forest, about 1 h 30 min, with a stop for mochi at the 400-year-old Amazake-chaya teahouse.'],
+  ['>','Walk down 30 min to the lake.'],
+  ['11:00','motohakone','Guided kayak or SUP on Lake Ashi, about 2 h, with Fuji in view on clear days. Several operators run from Moto-Hakone and Kojiri; book ahead and ask about the minimum age.'],
+  ['>','Walk 10 min.'],
+  ['14:00','hakoneshrine','Hakone Shrine lake torii, then the pirate ship or bus back, and a long onsen.']]}]},
 {n:8,date:'2027-04-18',city:'kyoto',title:'To Kyoto, Gion',hotel:'Kyoto',opts:[
  {k:'A',name:'Shinkansen and Gion',fit:'An easy travel day',steps:[
   ['09:30','h_hanaori','Check out.'],
@@ -427,7 +442,7 @@ const DAYS = [
 {n:9,date:'2027-04-19',city:'kyoto',title:'Fushimi Inari and Kiyomizu',hotel:'Kyoto',opts:[
  {k:'A',name:'The icons, early',fit:'Beat the crowds',steps:[
   ['>','JR Nara Line Kyoto to Inari, 5 min.'],
-  ['07:15','inari','Fushimi Inari torii hike (2 to 3 h loop; crowds thin past Yotsutsuji).'],
+  ['07:15','inari','Fushimi Inari torii hike to the summit of Mt Inari (233 m), a 2 to 3 h loop with about 1,300 steps. Crowds thin past the Yotsutsuji viewpoint, and the city view there is worth the climb.'],
   ['>','Keihan Fushimi-Inari to Kiyomizu-Gojo, then walk up 20 min (or taxis).'],
   ['10:45','kiyomizu','Kiyomizu-dera wooden stage.'],
   ['12:30','sannenzaka','Lunch and shops on Sannenzaka and Ninenzaka.'],
@@ -462,7 +477,16 @@ const DAYS = [
  {k:'D',name:'Kurama to Kibune hike',fit:'Active teens',steps:[
   ['>','Keihan to Demachiyanagi, Eizan Railway to Kurama, about 50 min.'],
   ['10:00','kurama','Kurama-dera and the forest trail (about 2 h).'],
-  ['12:30','kifune','Kifune Shrine lantern steps, lunch by the river.']]}]},
+  ['12:30','kifune','Kifune Shrine lantern steps, lunch by the river.']]},
+ {k:'E',name:'Arashiyama by bike',fit:'Flat lanes, away from the crowds',steps:[
+  ['>','JR Sagano Line Kyoto to Saga-Arashiyama, 15 min. Rent bikes next to the station (about ¥1,000 a day, e-bikes too).'],
+  ['08:00','bamboo','Bamboo grove early, then push the bikes through; riding is not allowed inside.'],
+  ['>','Cycle 15 min along the quiet lanes.'],
+  ['09:30','daikakuji','Daikaku-ji and the Osawa Pond loop: old palace corridors and open fields.'],
+  ['>','Cycle 10 min.'],
+  ['11:00','otagi','Otagi Nenbutsu-ji moss statues.'],
+  ['>','Cycle down to the river, 15 min.'],
+  ['12:30','bamboo','Lunch by the Togetsukyo bridge, rowing boats on the river, then Monkey Park.']]}]},
 {n:11,date:'2027-04-21',city:'kyoto',title:'Nara (and Uji)',hotel:'Kyoto',opts:[
  {k:'A',name:'Nara classic',fit:'Deer and the Great Buddha',steps:[
   ['>','Walk 15 min from Kyoto Station.'],
@@ -484,35 +508,34 @@ const DAYS = [
   ['>','Shinkansen Kyoto to Himeji, about 50 min.'],
   ['09:00','himeji','Himeji Castle (adults ¥2,500).'],
   ['11:30','kokoen','Kokoen Garden.']]}]},
-{n:12,date:'2027-04-22',city:'kyoto',title:'Golden Pavilion and downtown',hotel:'Kyoto',opts:[
- {k:'A',name:'Northwest, then downtown',fit:'A mix of everything',steps:[
+{n:12,date:'2027-04-22',city:'kyoto',title:'Golden Pavilion, then to Osaka',hotel:'Osaka',opts:[
+ {k:'A',name:'Northwest, then downtown, then Osaka',fit:'A mix of everything',steps:[
+  ['08:00','h_granvia_k','Check out. Leave the suitcases at the Kyoto Station hands-free counter for same-day delivery to the Osaka hotel (or send them by takkyubin the evening before).'],
   ['>','Two taxis from Kyoto Station, about 25 min (bus 205 takes 40).'],
   ['09:00','kinkakuji','Kinkaku-ji Golden Pavilion.'],
   ['>','Walk 20 min.'],
   ['10:30','ryoanji','Ryoan-ji rock garden.'],
   ['>','Taxi downtown, 20 min.'],
   ['12:30','nishiki','Nishiki Market food crawl.'],
-  ['14:00','samurai','Samurai and Ninja Museum.'],
-  ['15:30','teramachi','Teramachi and Shinkyogoku shopping arcades.']]},
- {k:'B',name:'Toei Studio Park',fit:'The research\'s top teen pick',steps:[
+  ['14:00','teramachi','Teramachi and Shinkyogoku shopping arcades.'],
+  ['>','Hankyu from Kyoto-Kawaramachi to Osaka-Umeda, about 45 min.'],
+  ['17:30','h_granvia_o','Check in at the Osaka hotel; dinner in Umeda.']]},
+ {k:'B',name:'Toei Studio Park, then Osaka',fit:'The research\'s top teen pick',steps:[
+  ['08:00','h_granvia_k','Check out; suitcases to the hands-free counter for same-day delivery to Osaka.'],
   ['>','JR Sagano Line to Hanazono, 10 min, walk 13 min.'],
   ['09:00','toei','Toei Kyoto Studio Park: ninja maze, sword fights, haunted house.'],
   ['>','JR to Nijo, 5 min.'],
-  ['14:30','nijo','Nijo Castle\'s squeaky nightingale floors.']]},
- {k:'C',name:'Koka Ninja Village',fit:'Ninja fans (1.5 h away)',steps:[
-  ['>','JR to Koka plus a free shuttle, about 1 h 30 min.'],
-  ['10:00','koka','Shuriken throwing, water-walking course, trapdoor house (¥2,000).']]}]},
+  ['14:30','nijo','Nijo Castle\'s squeaky nightingale floors.'],
+  ['>','JR via Kyoto to Osaka, about 40 min.'],
+  ['17:30','h_granvia_o','Check in at the Osaka hotel.']]}]},
 {n:13,date:'2027-04-23',city:'osaka',title:'Universal Studios (weekday)',hotel:'Osaka',opts:[
  {k:'A',name:'Universal Studios Japan',fit:'The theme park day',steps:[
-  ['07:00','h_granvia_k','Check out; bags sent to the Osaka hotel the day before.'],
-  ['>','JR Special Rapid Kyoto to Osaka, 29 min.'],
-  ['07:45','h_granvia_o','Leave hand luggage at the Osaka hotel.'],
+  ['07:45','h_granvia_o','Leave the hotel early.'],
   ['>','JR Loop Line to Nishikujo, JR Yumesaki Line to Universal City, 15 min.'],
   ['08:30','usj','At the gate by 8:30. Donkey Kong first (often 3 h later). Express Pass guarantees Super Nintendo World.'],
   ['20:00','citywalk','Dinner at TAKOPA in CityWalk, then back to Osaka Station, 15 min.']]},
  {k:'B',name:'Castle and Dotonbori',fit:'If Universal moves to Saturday',steps:[
-  ['10:30','osakast','Arrive Osaka, drop bags.'],
-  ['>','JR Loop Line to Osakajokoen, 10 min.'],
+  ['>','JR Loop Line Osaka to Osakajokoen, 10 min.'],
   ['11:00','osakajo','Osaka Castle park.'],
   ['>','Subway to Namba, 15 min.'],
   ['18:00','dotonbori','Dotonbori at night.']]},
@@ -521,7 +544,7 @@ const DAYS = [
   ['12:30','umedasky','Lunch at Kiji okonomiyaki, B1.'],
   ['14:00','pokeumeda','Pokemon Center Osaka.'],
   ['17:30','umedasky','Umeda Sky open-air rooftop at sunset.']]}]},
-{n:14,date:'2027-04-24',city:'osaka',title:'Castle, Shinsekai, Dotonbori',hotel:'Osaka',opts:[
+{n:14,date:'2027-04-24',city:'osaka',title:'Osaka, or a day trip',hotel:'Osaka',opts:[
  {k:'A',name:'A full Osaka day',fit:'Center then south',steps:[
   ['>','JR Loop Line Osaka to Osakajokoen, 10 min.'],
   ['09:00','osakajo','Osaka Castle grounds and Nishinomaru Garden.'],
@@ -540,23 +563,22 @@ const DAYS = [
   ['11:30','kuromon','Kuromon Market lunch.'],
   ['13:00','denden','Den Den Town.'],
   ['15:00','shinsaibashi','Shinsaibashi-suji and Amerikamura.'],
-  ['18:00','dotonbori','Dotonbori.']]}]},
-{n:15,date:'2027-04-25',city:'osaka',title:'Day trip',hotel:'Osaka',opts:[
- {k:'A',name:'Himeji and Kobe',fit:'Best value day trip',steps:[
+  ['18:00','dotonbori','Dotonbori.']]},
+ {k:'D',name:'Day trip: Himeji and Kobe',fit:'Best value day trip',steps:[
   ['>','JR Special Rapid Osaka to Himeji, about 1 h.'],
   ['09:00','himeji','Himeji Castle (under-18s free).'],
   ['>','JR to Sannomiya, 40 min.'],
   ['12:45','kitano','Kobe beef lunch (Steakland), Kitano old houses.'],
   ['17:30','harborland','Harborland lights. JR back to Osaka, 25 min.']]},
- {k:'B',name:'Minoo and Cup Noodles',fit:'Nature and a hands-on museum',steps:[
+ {k:'E',name:'Day trip: Minoo falls hike and Cup Noodles',fit:'Nature and a hands-on museum',steps:[
   ['>','Hankyu to Minoo, 30 min.'],
-  ['09:30','minoo','Minoo waterfall walk, wild monkeys, maple-leaf tempura.'],
+  ['09:30','minoo','Minoo waterfall hike: 3 km up a forest valley to a 33 m waterfall, about 50 min each way; maple-leaf tempura on the way.'],
   ['>','Hankyu 2 stops to Ikeda.'],
   ['13:30','cupnoodle','Cup Noodles Museum: design your own cup.']]},
- {k:'C',name:'Rinku outlets',fit:'Shoppers',steps:[
+ {k:'F',name:'Rinku outlets',fit:'Shoppers',steps:[
   ['>','Midosuji Line to Namba, Nankai to Rinku Town, about 55 min.'],
   ['10:30','rinku','Rinku Premium Outlets by the sea, about 250 shops.']]}]},
-{n:16,date:'2027-04-26',city:'tokyo',title:'Back to Tokyo, wisteria night',hotel:'Tokyo Station',fuji:true,opts:[
+{n:15,date:'2027-04-25',city:'tokyo',title:'Back to Tokyo, wisteria night',hotel:'Tokyo Station',fuji:true,opts:[
  {k:'A',name:'Edo-Tokyo Museum and Kameido wisteria',fit:'Flowers in peak season',steps:[
   ['09:30','h_granvia_o','Check out.'],
   ['>','JR to Shin-Osaka, Nozomi to Tokyo, about 2 h 30 min.'],
@@ -569,11 +591,35 @@ const DAYS = [
  {k:'B',name:'Tokyo Station on foot',fit:'Souvenirs and a stroll',steps:[
   ['12:45','h_mimaru_tse','Drop bags.'],
   ['13:30','charstreet','Character Street and Ramen Street.'],
-  ['15:30','kitte','KITTE rooftop garden over the station (the Palace gardens close on Mondays).']]},
+  ['15:30','kitte','KITTE rooftop garden over the station, or the Imperial Palace East Gardens (open Sundays).']]},
  {k:'C',name:'Shinjuku evening',fit:'Neon and views',steps:[
   ['>','JR Chuo Line Tokyo to Shinjuku, 15 min.'],
   ['17:00','tmg','Free Tokyo Metropolitan Government observatory.'],
   ['19:00','omoide','Omoide Yokocho, the Godzilla head.']]}]},
+{n:16,date:'2027-04-26',city:'tokyo',title:'Outdoors: Mt Takao or Kamakura',hotel:'Tokyo Station',fuji:true,opts:[
+ {k:'A',name:'Mt Takao hike',fit:'Fresh air, Fuji from the top on a clear day',steps:[
+  ['>','JR Chuo Line rapid Tokyo to Takao (about 1 h 10 min), then Keio Line 1 stop to Takaosanguchi.'],
+  ['09:00','takao','Cable car up (or walk Trail 6 along a stream, about 1 h 30 min).'],
+  ['>','Walk Trail 1, 20 min.'],
+  ['10:00','yakuoin','Yakuo-in temple: tengu statues, the octopus cedar, dango and tororo soba.'],
+  ['>','Walk 20 min.'],
+  ['11:00','takaosummit','Summit at 599 m: views to Fuji on a clear morning. Picnic or lunch.'],
+  ['>','Walk down by Trail 4 (suspension bridge), then the cable car or the full trail down.'],
+  ['14:30','takao','Keio Takaosan Onsen Gokurakuyu next to the station, then the train back.']]},
+ {k:'B',name:'Kamakura hiking trail',fit:'Temples, forest trail, the Great Buddha',steps:[
+  ['>','JR Yokosuka Line Tokyo to Kita-Kamakura, about 55 min.'],
+  ['09:30','kitakamakura','Engaku-ji temple by the station, then the start of the Daibutsu hiking trail.'],
+  ['>','Daibutsu hiking trail through the hills, about 1 h 30 min (3 km, roots and steps).'],
+  ['11:30','zeniarai','Zeniarai Benten: wash your coins in the cave spring for luck.'],
+  ['>','Trail continues 30 min.'],
+  ['12:30','kamakura','The Great Buddha. Lunch on Komachi-dori, then the Enoden train to Enoshima for the beach and sea views.']]},
+ {k:'C',name:'Cycling in Showa Kinen Park',fit:'Easy, flat, for all ages',steps:[
+  ['>','JR Chuo Line rapid Tokyo to Tachikawa, about 40 min, then 1 stop to Nishi-Tachikawa.'],
+  ['10:00','showakinen','Rent bikes (about ¥500) and ride the 14 km of car-free paths: spring flower fields, a huge trampoline dome for the kids, rowing boats on the lake. Check the opening days for 2027.'],
+  ['15:00','showakinen','Back to Tokyo; evening free.']]},
+ {k:'D',name:'Harry Potter Studio Tour',fit:'If the weather is bad (4+ hours)',steps:[
+  ['>','Oedo Line to Toshimaen, about 40 min.'],
+  ['10:00','hpstudio','Harry Potter Studio Tour, timed entry.']]}]},
 {n:17,date:'2027-04-27',city:'tokyo',title:'Last full day',hotel:'Tokyo Station',fuji:true,opts:[
  {k:'A',name:'Ikebukuro',fit:'Anime and gifts',steps:[
   ['>','Marunouchi Line Tokyo to Ikebukuro, 20 min.'],
@@ -613,7 +659,7 @@ const DAYS = [
 const FUJI = {k:'F',name:'Mt Fuji day (on the clearest day)',fit:'Swap onto a day marked Fuji when isfujivisible.com scores 7+',steps:[
  ['>','From Ueno or Tokyo: JR to Shinjuku, Fuji Excursion to Kawaguchiko, 1 h 53 min (reserve 1 month ahead at 10:00 JST). Or a private van for 7.'],
  ['09:30','kachikachi','Kachi Kachi Ropeway panorama.'],
- ['>','Retro bus, 15 min.'],
+ ['>','Retro bus, 15 min. Or rent bikes by Kawaguchiko Station and cycle the flat north shore, about 30 min (e-bikes available).'],
  ['11:00','oishi','Oishi Park: Fuji reflected in Lake Kawaguchi.'],
  ['12:30','kawaguchiko','Lunch: hoto noodle stew at Hoto Fudo.'],
  ['>','Fujikyu line, 10 min.'],
@@ -663,7 +709,7 @@ const STREETS = [
  {name:'Naramachi',links:['kintetsunara'],city:'Nara',on:['11A'],path:[[34.6790,135.8290],[34.6775,135.8300],[34.6760,135.8305]],what:'Old merchant-house lanes with craft shops, sake and quiet cafés.'},
  {name:'Byodo-in omotesando',links:['byodoin'],city:'Uji',on:['11B'],path:[[34.8902,135.8060],[34.8895,135.8073]],what:'Tea shops roasting matcha, green-tea soba, tea-ware and sweets.'},
  {name:'Nishiki Market',links:['nishiki','samurai'],market:true,city:'Kyoto',on:['12A'],path:[[35.0050,135.7620],[35.0050,135.7675]],what:'400 m of food stalls: pickles, tamagoyaki, soy-milk doughnuts, Aritsugu knives.'},
- {name:'Teramachi and Shinkyogoku arcades',links:['nishiki','teramachi'],city:'Kyoto',on:['12A','12C'],path:[[35.0090,135.7678],[35.0040,135.7680]],what:'Covered streets of souvenirs, school-trip goods, anime shops, stationery and old temples tucked in between.'},
+ {name:'Teramachi and Shinkyogoku arcades',links:['nishiki','teramachi'],city:'Kyoto',on:['12A'],path:[[35.0090,135.7678],[35.0040,135.7680]],what:'Covered streets of souvenirs, school-trip goods, anime shops, stationery and old temples tucked in between.'},
  {name:'Universal CityWalk',links:['usj'],city:'Osaka',on:['13A'],path:[[34.6672,135.4350],[34.6665,135.4330]],what:'Shops and food before and after the park; TAKOPA takoyaki hall.'},
  {name:'Tenjinbashisuji shopping street',links:['hepfive'],city:'Osaka',on:['13C'],path:[[34.6990,135.5115],[34.7100,135.5120]],what:'Japan\'s longest covered shopping street (2.6 km): cheap snacks, local shops, Osaka Tenmangu shrine.'},
  {name:'Shinsaibashi-suji',links:['dotonbori'],city:'Osaka',on:['13B','14C'],path:[[34.6755,135.5010],[34.6690,135.5014]],what:'600 m covered street of fashion, drugstores, Pokemon Cafe and Daimaru, ending at Dotonbori.'},
@@ -673,9 +719,9 @@ const STREETS = [
  {name:'Kuromon Market',links:['kuromon','denden'],market:true,city:'Osaka',on:['14C'],path:[[34.6670,135.5065],[34.6635,135.5060]],what:'Covered food market: grilled scallops, wagyu skewers, fresh fruit.'},
  {name:'Den Den Town (Sakaisuji)',links:['denden','shinsekai'],city:'Osaka',on:['14A','14C'],path:[[34.6600,135.5058],[34.6545,135.5058]],what:'Osaka\'s electronics and anime street: figures, retro games, arcades.'},
  {name:'Jan Jan Yokocho',links:['shinsekai'],city:'Shinsekai, Osaka',on:['14A'],path:[[34.6505,135.5050],[34.6488,135.5058]],what:'Retro alley of kushikatsu counters and shogi parlours below Tsutenkaku.'},
- {name:'Kitano-zaka and Nankinmachi',links:['kitano','harborland'],city:'Kobe',on:['15A'],path:[[34.7010,135.1915],[34.6955,135.1930],[34.6880,135.1880]],what:'Slope of old Western houses and cafés down to Kobe\'s Chinatown street food.'},
- {name:'Marunouchi Naka-dori',links:['kitte','tokyost'],city:'Tokyo Station',on:['16B'],path:[[35.6830,139.7640],[35.6760,139.7625]],what:'Tree-lined brick avenue of boutiques next to Tokyo Station; KITTE has Japanese design shops.'},
- {name:'Omoide Yokocho',links:['omoide','tmg'],city:'Shinjuku',on:['16C'],path:[[35.6928,139.6997],[35.6938,139.6995]],what:'Smoky yakitori alley by the tracks; walk through, then Don Quijote and the Godzilla head nearby.'},
+ {name:'Kitano-zaka and Nankinmachi',links:['kitano','harborland'],city:'Kobe',on:['14D'],path:[[34.7010,135.1915],[34.6955,135.1930],[34.6880,135.1880]],what:'Slope of old Western houses and cafés down to Kobe\'s Chinatown street food.'},
+ {name:'Marunouchi Naka-dori',links:['kitte','tokyost'],city:'Tokyo Station',on:['15B'],path:[[35.6830,139.7640],[35.6760,139.7625]],what:'Tree-lined brick avenue of boutiques next to Tokyo Station; KITTE has Japanese design shops.'},
+ {name:'Omoide Yokocho',links:['omoide','tmg'],city:'Shinjuku',on:['15C'],path:[[35.6928,139.6997],[35.6938,139.6995]],what:'Smoky yakitori alley by the tracks; walk through, then Don Quijote and the Godzilla head nearby.'},
  {name:'Sunshine 60-dori and Otome Road',links:['sunshine'],city:'Ikebukuro',on:['17A'],path:[[35.7300,139.7120],[35.7290,139.7175],[35.7310,139.7195],[35.7285,139.7195]],what:'Arcades, Animate, anime and game shops leading to Sunshine City.'},
  {name:'Nakano Sun Mall to Broadway',links:['nakano'],city:'Nakano',on:['17B'],path:[[35.7065,139.6658],[35.7085,139.6658]],what:'Covered street into Nakano Broadway\'s 4 floors of manga, figures and collectibles.'},
  {name:'Koenji Look and Pal streets',links:['koenji'],city:'Koenji',on:['17B'],path:[[35.7050,139.6495],[35.7020,139.6505]],what:'Vintage and thrift shops, cheap eats, live-music bars.'},
@@ -755,7 +801,7 @@ const ALPS = [
    ['>','Hokuriku Shinkansen Kanazawa to Tsuruga (about 50 min), then the Thunderbird to Kyoto (about 1 h 20 min).'],
    ['18:30','kyotost','Arrive at Kyoto Station. Day 9 onward is unchanged.']]}]},
  {id:'2', name:'Snow wall, Takayama and Shirakawa-go', short:'The big Alps trip',
-  swaps:'Replaces the 2 Hakone nights and 1 Kyoto night (Days 6 to 9). Kyoto shrinks to 3 full days (Days 10 to 12); move the Day 9 Kyoto icons to Day 10.',
+  swaps:'Replaces the 2 Hakone nights and 1 Kyoto night (Days 6 to 9). Kyoto shrinks to 2 full days (Days 10 and 11) before the move to Osaka; move the Day 9 Kyoto icons to Day 10. Not recommended now that Kyoto is 4 nights.',
   tips:['The Tateyama Kurobe Alpine Route opens each year around 15 April (it opened on 15 April in 2025 and 2026). The snow corridor at Murodo can be 15 m high in late April. Check alpen-route.com for 2027 dates and fares, and book the Web tickets in advance.','It is about 0 °C and windy at Murodo (2,450 m): bring warm jackets, hats, gloves and sunglasses for everyone.','Send big bags from Tokyo to the Kyoto hotel by takkyubin on Day 5 evening. The Alpine Route has many transfers.','Day 7 is a Saturday, the busiest day. Start early.'],
   days:[
   {n:6,date:'2027-04-16',title:'Tokyo to Matsumoto and Omachi',from:'ueno',base:'omachi',hotel:'Shinano-Omachi',steps:[
