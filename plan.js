@@ -162,7 +162,7 @@ const HOTELS = [
   {k:'h_mimaru_kyoto',name:'MIMARU Kyoto Station',lat:34.9836,lng:135.7603,type:'Apartment hotel',walk:'2 min to the Hachijo East Exit',rooms:'Family Apartment 40 m² (2 singles and a bunk), kitchen. Two apartments for 7.',checked:true,url:'https://mimaruhotels.com/en/destination/kyoto/'},
   {k:'h_vischio',name:'Hotel Vischio Kyoto by Granvia',lat:34.9840,lng:135.7570,type:'Station hotel',walk:'South side of Kyoto Station',rooms:'Family Room 39.5 m² with 4 beds.',checked:true,url:'https://thejapanode.com/guides/best-family-hotels-kyoto'},
   {k:'h_daiwa_hachijo',name:'Daiwa Roynet Hotel Kyoto Hachijoguchi',lat:34.9832,lng:135.7612,type:'Business hotel, roomy rooms',walk:'Near the Hachijo exit (a few minutes)',rooms:'Wide Deluxe Twin 36 m² for 3, Deluxe Twin 28 m² for 3. Skip the 18 m² rooms.',checked:true,url:'https://www.daiwaroynet.jp/en/kyoto-hachi/room'}]},
- {stay:'Osaka, 23 to 26 Apr (3 nights)', base:'Osaka / Umeda Station', why:'15 min to Universal Studios, 4 min to Shin-Osaka for Hiroshima and Tokyo, 30 min to Kyoto, subway to Namba.', list:[
+ {stay:'Osaka, 23 to 26 Apr (3 nights)', base:'Osaka / Umeda Station', why:'15 min to Universal Studios, 4 min to Shin-Osaka for the Shinkansen to Tokyo, 30 min to Kyoto, subway to Namba.', list:[
   {k:'h_granvia_o',name:'Hotel Granvia Osaka',lat:34.7020,lng:135.4958,type:'Station hotel',walk:'Inside JR Osaka Station',rooms:'Ask for family or deluxe triple rooms. Sizes not checked yet.',checked:false,url:'https://www.google.com/search?q=Hotel+Granvia+Osaka+family+room'},
   {k:'h_respire',name:'Hotel Hankyu RESPIRE Osaka',lat:34.7045,lng:135.4950,type:'Modern hotel',walk:'About 3 min to JR Osaka (Grand Front)',rooms:'Ask for the larger triple or quad rooms. Sizes not checked yet.',checked:false,url:'https://www.google.com/search?q=Hotel+Hankyu+RESPIRE+Osaka+rooms'},
   {k:'h_mimaru_namba',name:'MIMARU Osaka Namba Station',lat:34.6640,lng:135.5012,type:'Apartment hotel',walk:'Near Namba Station',rooms:'Apartments for 4 to 8. Best for Dotonbori nights and Rinku outlets; one extra change for Universal.',checked:false,url:'https://mimaruhotels.com/en/destination/kyoto/'}]},
@@ -225,7 +225,6 @@ const FOOD = [
   ['TAKOPA','Universal CityWalk',34.6667,135.4357,'Takoyaki hall','Five top shops under one roof (Inside Osaka)'],
   ['Naniwa Kuishinbo Yokocho','Tempozan',34.6555,135.4302,'Osaka classics','Retro food street next to Kaiyukan (Inside Osaka)']]},
  {area:'Day trips',list:[
-  ['Okonomimura','Hiroshima',34.3918,132.4611,'Hiroshima okonomiyaki','Building of 20+ okonomiyaki counters'],
   ['Kakiya','Miyajima',34.2973,132.3210,'Grilled oysters','Miyajima specialty'],
   ['Steakland Kobe','Kobe Sannomiya',34.6943,135.1957,'Kobe beef teppanyaki','Good-value Kobe beef lunch sets'],
   ['Kawatoyo Honten','Narita Omotesando',35.7803,140.3170,'Unagi (eel)','Eels prepared in front of the shop; for an evening flight']]}
@@ -526,25 +525,18 @@ const DAYS = [
   ['15:00','shinsaibashi','Shinsaibashi-suji and Amerikamura.'],
   ['18:00','dotonbori','Dotonbori.']]}]},
 {n:15,date:'2027-04-25',city:'osaka',title:'Day trip',hotel:'Osaka',opts:[
- {k:'A',name:'Hiroshima and Miyajima',fit:'History and an island',steps:[
-  ['>','JR to Shin-Osaka (4 min), Nozomi to Hiroshima, 85 min.'],
-  ['09:30','hiroshima','Peace Park and museum (tram to Genbaku Dome-mae).'],
-  ['12:30','hiroshima','Lunch at Okonomimura.'],
-  ['>','JR to Miyajimaguchi and the JR ferry, about 50 min (Suica works).'],
-  ['14:30','miyajima','Itsukushima Shrine floating torii (check the tide table; ¥100 visitor tax).'],
-  ['18:00','shinosaka','Back by Shinkansen.']]},
- {k:'B',name:'Himeji and Kobe',fit:'Best value day trip',steps:[
+ {k:'A',name:'Himeji and Kobe',fit:'Best value day trip',steps:[
   ['>','JR Special Rapid Osaka to Himeji, about 1 h.'],
   ['09:00','himeji','Himeji Castle (under-18s free).'],
   ['>','JR to Sannomiya, 40 min.'],
   ['12:45','kitano','Kobe beef lunch (Steakland), Kitano old houses.'],
   ['17:30','harborland','Harborland lights. JR back to Osaka, 25 min.']]},
- {k:'C',name:'Minoo and Cup Noodles',fit:'Nature and a hands-on museum',steps:[
+ {k:'B',name:'Minoo and Cup Noodles',fit:'Nature and a hands-on museum',steps:[
   ['>','Hankyu to Minoo, 30 min.'],
   ['09:30','minoo','Minoo waterfall walk, wild monkeys, maple-leaf tempura.'],
   ['>','Hankyu 2 stops to Ikeda.'],
   ['13:30','cupnoodle','Cup Noodles Museum: design your own cup.']]},
- {k:'D',name:'Rinku outlets',fit:'Shoppers',steps:[
+ {k:'C',name:'Rinku outlets',fit:'Shoppers',steps:[
   ['>','Midosuji Line to Namba, Nankai to Rinku Town, about 55 min.'],
   ['10:30','rinku','Rinku Premium Outlets by the sea, about 250 shops.']]}]},
 {n:16,date:'2027-04-26',city:'tokyo',title:'Back to Tokyo, wisteria night',hotel:'Tokyo Station',fuji:true,opts:[
@@ -665,9 +657,7 @@ const STREETS = [
  {name:'Kuromon Market',links:['kuromon','denden'],market:true,city:'Osaka',on:['14C'],path:[[34.6670,135.5065],[34.6635,135.5060]],what:'Covered food market: grilled scallops, wagyu skewers, fresh fruit.'},
  {name:'Den Den Town (Sakaisuji)',links:['denden','shinsekai'],city:'Osaka',on:['14A','14C'],path:[[34.6600,135.5058],[34.6545,135.5058]],what:'Osaka\'s electronics and anime street: figures, retro games, arcades.'},
  {name:'Jan Jan Yokocho',links:['shinsekai'],city:'Shinsekai, Osaka',on:['14A'],path:[[34.6505,135.5050],[34.6488,135.5058]],what:'Retro alley of kushikatsu counters and shogi parlours below Tsutenkaku.'},
- {name:'Hondori arcade',links:['hiroshima'],city:'Hiroshima',on:['15A'],path:[[34.3935,132.4570],[34.3935,132.4620]],what:'Main covered shopping street next to the Peace Park; Hiroshima carp goods and Andersen bakery.'},
- {name:'Miyajima Omotesando',links:['miyajima'],city:'Miyajima',on:['15A'],path:[[34.2990,132.3210],[34.2975,132.3225]],what:'Shopping street to the shrine: momiji manju cakes, grilled oysters, the giant rice scoop.'},
- {name:'Kitano-zaka and Nankinmachi',links:['kitano','harborland'],city:'Kobe',on:['15B'],path:[[34.7010,135.1915],[34.6955,135.1930],[34.6880,135.1880]],what:'Slope of old Western houses and cafés down to Kobe\'s Chinatown street food.'},
+ {name:'Kitano-zaka and Nankinmachi',links:['kitano','harborland'],city:'Kobe',on:['15A'],path:[[34.7010,135.1915],[34.6955,135.1930],[34.6880,135.1880]],what:'Slope of old Western houses and cafés down to Kobe\'s Chinatown street food.'},
  {name:'Marunouchi Naka-dori',links:['kitte','tokyost'],city:'Tokyo Station',on:['16B'],path:[[35.6830,139.7640],[35.6760,139.7625]],what:'Tree-lined brick avenue of boutiques next to Tokyo Station; KITTE has Japanese design shops.'},
  {name:'Omoide Yokocho',links:['omoide','tmg'],city:'Shinjuku',on:['16C'],path:[[35.6928,139.6997],[35.6938,139.6995]],what:'Smoky yakitori alley by the tracks; walk through, then Don Quijote and the Godzilla head nearby.'},
  {name:'Sunshine 60-dori and Otome Road',links:['sunshine'],city:'Ikebukuro',on:['17A'],path:[[35.7300,139.7120],[35.7290,139.7175],[35.7310,139.7195],[35.7285,139.7195]],what:'Arcades, Animate, anime and game shops leading to Sunshine City.'},
