@@ -39,8 +39,29 @@ const hotelLayer = L.layerGroup();
 const foodLayer = L.layerGroup();
 const sightLayer = L.layerGroup();
 const streetLayer = L.layerGroup();
-const OVER = {'Road, rail and place labels':labels, 'Hotels':hotelLayer, 'Restaurants':foodLayer, 'All 178 researched sights':sightLayer, 'Shopping streets and walks':streetLayer};
+const districtLayer = L.layerGroup();
+const OVER = {'Road, rail and place labels':labels, 'Tokyo wards and neighbourhoods':districtLayer, 'Hotels':hotelLayer, 'Restaurants':foodLayer, 'All 178 researched sights':sightLayer, 'Shopping streets and walks':streetLayer};
 L.control.layers(BASES, OVER, {collapsed:true, position:'topright'}).addTo(map);
+
+/* Tokyo wards (dashed outlines) and neighbourhoods (circles), loaded when the layer is switched on */
+let districtsLoaded = false;
+function loadDistricts() {
+  if (districtsLoaded) return; districtsLoaded = true;
+  fetch('tokyo-wards.json').then(r => r.json()).then(g => {
+    L.geoJSON(g, {style:{color:'#ffd54a', weight:2, dashArray:'6 6', fill:true, fillOpacity:.03, fillColor:'#ffd54a'},
+      onEachFeature:(f, l) => l.bindTooltip(esc(f.properties.ward) + ' ward', {sticky:true, className:'lbl'})}).addTo(districtLayer);
+  }).catch(() => {});
+  fetch('tokyo-neighbourhoods.json').then(r => r.json()).then(g => {
+    for (const f of g.features) { const p = f.properties, ll = [f.geometry.coordinates[1], f.geometry.coordinates[0]];
+      L.circle(ll, {radius:p.radius || 600, color:'#ff7ab6', weight:2, fillColor:'#ff7ab6', fillOpacity:.12})
+        .bindTooltip(esc(p.name), {permanent:true, direction:'center', className:'lbl nb'})
+        .bindPopup(pinPop(p.name, `<p>${esc(p.ward)} ward</p><p>${esc(p.vibe)}</p><p><b>For the family:</b> ${esc(p.family)}<br><b>Station:</b> ${esc(p.station)}</p>`, {name:p.name + ' Tokyo', lat:ll[0], lng:ll[1]}))
+        .addTo(districtLayer); }
+  }).catch(() => {});
+}
+map.on('overlayadd', e => { if (e.layer === districtLayer) { loadDistricts(); store.set('districts', true); } });
+map.on('overlayremove', e => { if (e.layer === districtLayer) store.set('districts', false); });
+if (store.get('districts', false)) { loadDistricts(); districtLayer.addTo(map); }
 map.on('baselayerchange', e => store.set('base', e.name));
 map.on('overlayadd overlayremove', e => { if (e.layer === labels) store.set('labels', e.type === 'overlayadd'); });
 
