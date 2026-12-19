@@ -41,9 +41,10 @@ const routeLayer = L.layerGroup().addTo(map);
 const hotelLayer = L.layerGroup();
 const foodLayer = L.layerGroup();
 const sightLayer = L.layerGroup();
+const shopLayer = L.layerGroup();
 const streetLayer = L.layerGroup();
 const districtLayer = L.layerGroup();
-const OVER = {'Train and metro lines':rail, 'Road, rail and place labels':labels, 'Tokyo wards and neighbourhoods':districtLayer, 'Hotels':hotelLayer, 'Restaurants':foodLayer, 'All 178 researched sights':sightLayer, 'Shopping streets and walks':streetLayer};
+const OVER = {'Train and metro lines':rail, 'Road, rail and place labels':labels, 'Tokyo wards and neighbourhoods':districtLayer, 'Hotels':hotelLayer, 'Restaurants':foodLayer, 'Shopping':shopLayer, 'All 178 researched sights':sightLayer, 'Shopping streets and walks':streetLayer};
 L.control.layers(BASES, OVER, {collapsed:true, position:'topright'}).addTo(map);
 
 /* Tokyo wards (dashed outlines) and neighbourhoods (circles), loaded when the layer is switched on */
@@ -485,6 +486,25 @@ function hotelsView() {
   panel.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => { const p = PLACE[b.dataset.h]; map.setView([p.lat, p.lng], 16); }));
   const pts = HOTEL.map(h => [h.lat, h.lng]); fit(L.latLngBounds(pts).pad(.1));
 }
+const SHOP_DAY = o => { const m = o.match(/^(\d+)([A-Z])$/); if (!m) return null; const d = T.DAYS.find(x => x.n === +m[1]); const p = d && d.opts.find(x => x.k === m[2]); return d && p ? {n:d.n, k:p.k, label:`Day ${d.n} ${p.k} · ${d.date.slice(8)} Apr`} : null; };
+for (const r of T.SHOPS) L.circleMarker([r[2], r[3]], {radius:8, color:'#fff', weight:2, fillColor:'#8e44ad', fillOpacity:1})
+  .bindPopup(pinPop(r[0], `<p>${esc(r[4])} · ${esc(r[1])}</p><p>${esc(r[5])}</p>`, {name:r[0], lat:r[2], lng:r[3]})).addTo(shopLayer);
+function shopView() {
+  routeLayer.clearLayers(); shopLayer.addTo(map); streetLayer.addTo(map);
+  const days = on => on.map(SHOP_DAY).filter(Boolean).map(d => `<a class="rev" href="#day-${d.n}" data-opt="${d.n}|${d.k}"><b>${esc(d.label)}</b></a>`).join('');
+  const groups = {}; for (const r of T.SHOPS) { const c = r[1].split(':')[0].replace(/ \(.*/, ''); (groups[c] = groups[c] || []).push(r); }
+  panel.innerHTML = `<div class="sec"><h2 class="t">Shopping</h2>
+   <p class="lead">Outlets, malls and shopping streets, with the day and option they belong to. Tap a day to open it. Bring passports: purchases over ¥5,000 in one shop are tax-free, refunded at the airport.</p>
+   ${Object.entries(groups).sort((x, y) => ['Tokyo','Hakone','Kyoto','Osaka'].indexOf(x[0]) - ['Tokyo','Hakone','Kyoto','Osaka'].indexOf(y[0])).map(([c, l]) => `<h3 class="s">${esc(c)}</h3>${l.map((r, i) => `<div class="card"><h4><button data-s="${esc(r[0])}">${esc(r[0])}</button></h4><div class="meta">${esc(r[4])} · ${esc(r[1])}</div><p>${esc(r[5])}</p>
+     <div class="revs">${days(r[6])}</div>
+     <div class="links"><a href="${gdir({lat:r[2], lng:r[3]})}" target="_blank" rel="noopener">Navigate</a><a href="${gmap({name:r[0], lat:r[2], lng:r[3]})}" target="_blank" rel="noopener">Google Maps</a></div></div>`).join('')}`).join('')}
+   <h3 class="s">Shopping streets on the daily routes</h3>
+   ${T.STREETS.filter(x => !x.market && x.on.some(SHOP_DAY)).map(x => `<div class="card"><h4>${esc(x.name)}</h4><div class="meta">${esc(x.city)}</div><p>${esc(x.what)}</p><div class="revs">${days(x.on)}</div></div>`).join('')}
+   <p class="note">Shop opening hours: most open 10:00 to 20:00 or 21:00. Don Quijote stays open late or all night.</p></div>`;
+  panel.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { const r = T.SHOPS.find(x => x[0] === b.dataset.s); map.setView([r[2], r[3]], 16); }));
+  panel.querySelectorAll('[data-opt]').forEach(a => a.addEventListener('click', () => { const [n, k] = a.dataset.opt.split('|'); store.set('opt' + n, k); }));
+  fit(L.latLngBounds(T.SHOPS.map(r => [r[2], r[3]])).pad(.1));
+}
 function foodView() {
   routeLayer.clearLayers(); foodLayer.addTo(map);
   panel.innerHTML = `<div class="sec"><h2 class="t">Where to eat</h2>
@@ -520,7 +540,7 @@ function infoView() {
    • <b>Rail pass:</b> the national JR Pass (¥50,000 for 7 days) doesn't pay off on this route; buy single tickets. Get the Hakone Freepass at Odawara.<br>
    • <b>Taxis:</b> 7 people need two taxis; in Kyoto two taxis often cost about the same as 7 bus fares.</p>
    <h3 class="s">Shopping and tax-free</h3>
-   <p>Outlets: Gotemba (Hakone day), Rinku (Osaka, Day 14), Shisui (next to Narita, Day 18). Bring passports. Since 1 Nov 2026 the tax is refunded at the airport after customs checks the goods, so keep them unused in carry-on and leave extra time at Narita.</p>
+   <p>All outlets, malls and shopping streets are on the <a href="#shop">Shopping</a> page. Bring passports. Since 1 Nov 2026 the tax is refunded at the airport after customs checks the goods, so keep them unused in carry-on and leave extra time at Narita.</p>
    <h3 class="s">Emergency</h3>
    <p>Police <b>110</b> · Ambulance and fire <b>119</b> · Japan Visitor Hotline (24 h, English) <b>050-3816-2787</b></p>
    <h3 class="s">The map</h3>
@@ -534,10 +554,10 @@ function route() {
   const h = location.hash.slice(1);
   let v = 'day';
   const am = h.match(/^alps-(\d)(?:-(\d+))?$/); if (am) v = 'alps';
-  if (h === 'hotels' || h === 'food' || h === 'info' || h === 'trips') v = h;
+  if (h === 'hotels' || h === 'food' || h === 'info' || h === 'trips' || h === 'shop') v = h;
   for (const a of NAV.children) a.setAttribute('aria-current', a.dataset.n === v ? 'page' : 'false');
-  for (const l of [hotelLayer, foodLayer]) if (v === 'day') map.removeLayer(l);
-  if (v === 'alps') alpsView(am[1], +am[2] || 0); else if (v === 'trips') tripsView(); else if (v === 'hotels') hotelsView(); else if (v === 'food') foodView(); else if (v === 'info') infoView();
+  for (const l of [hotelLayer, foodLayer, shopLayer]) if (v === 'day' || v !== 'shop' && l === shopLayer) map.removeLayer(l);
+  if (v === 'alps') alpsView(am[1], +am[2] || 0); else if (v === 'trips') tripsView(); else if (v === 'hotels') hotelsView(); else if (v === 'food') foodView(); else if (v === 'shop') shopView(); else if (v === 'info') infoView();
   else {
     let n = +(h.match(/^day-(\d+)$/) || [])[1];
     if (!n) { const today = new Date().toISOString().slice(0, 10); const d = T.DAYS.find(x => x.date === today); n = d ? d.n : store.get('lastday', 1); }

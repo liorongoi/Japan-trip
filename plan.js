@@ -849,6 +849,31 @@ STREETS.push(
  {name:'Miyagawa riverside market',city:'Takayama',market:true,links:['miyagawa','yataikaikan'],on:['alps1-7','alps2-9'],path:[[36.1415,137.2600],[36.1445,137.2598]],what:'Daily morning market along the Miyagawa River, about 7:00 to 12:00: farmers, pickles, miso, sarubobo charms.'},
  {name:'Omicho Market',city:'Kanazawa',market:true,links:['omicho'],on:['alps1-8','alps2-9'],path:[[36.5710,136.6555],[36.5720,136.6575]],what:'Kanazawa\'s 300-year-old covered market: crab, sweet shrimp and seafood rice bowls.'});
 
+/* Shopping: outlets, malls and shopping areas. [name, city, lat, lng, kind, what to buy, day options] */
+const SHOPS = [
+ ['Gotemba Premium Outlets','Hakone: on the way, Gotemba',35.3076,138.9653,'Outlet','About 290 brands (Nike, Adidas, Coach, Japanese labels) with Mt Fuji behind the mall. Tax-free with passports.',['6B']],
+ ['Shisui Premium Outlets','Tokyo: by Narita Airport',35.7230,140.2690,'Outlet','About 220 shops 15 min from the airport, for a last spree before an evening flight.',['18C']],
+ ['Rinku Premium Outlets','Osaka: Rinku, by Kansai Airport',34.4105,135.2930,'Outlet','Western Japan\'s biggest outlet, about 250 shops by the sea.',['14F']],
+ ['Tokyo Skytree Town Solamachi','Tokyo: Oshiage',35.7100,139.8107,'Mall','300 shops under Skytree: Pokemon Center, Ghibli store, Japanese snacks and souvenirs.',['2A','2B']],
+ ['Akihabara: Yodobashi Akiba and Electric Town','Tokyo: Akihabara',35.6987,139.7745,'Electronics and anime','Cameras, headphones, gadgets (tax-free), then figures, retro games and gacha machines on Chuo-dori.',['2A','2C']],
+ ['Kappabashi kitchen street','Tokyo: Asakusa',35.7125,139.7885,'Street','Japanese knives, plastic food samples, ceramics and chopsticks. Closed on Sundays.',['2A']],
+ ['Takeshita-dori and Cat Street','Tokyo: Harajuku',35.6710,139.7045,'Street','Teen fashion, sneakers, vintage, crepes and purikura photo booths.',['3A']],
+ ['Shibuya Parco: Nintendo Tokyo and Pokemon Center','Tokyo: Shibuya',35.6620,139.6987,'Mall','Nintendo\'s own store, Pokemon Center, Jump Shop and Capcom on the 6th floor.',['3A']],
+ ['Don Quijote Shibuya MEGA','Tokyo: Shibuya',35.6612,139.6976,'Discount store','Open 24 hours: snacks, KitKat flavours, cosmetics, costumes, cheap gifts. Tax-free counter.',['3A','3B']],
+ ['Shimokitazawa','Tokyo: Shimokitazawa',35.6614,139.6680,'Street','Vintage clothing, records and small shops for the teens and the 23-year-old.',['3B']],
+ ['DiverCity Tokyo Plaza','Tokyo: Odaiba',35.6252,139.7756,'Mall','The life-size Gundam outside, Gundam Base and family fashion inside.',['5A']],
+ ['Ginza: Uniqlo flagship, Itoya, Ginza Six, Muji','Tokyo: Ginza',35.6715,139.7650,'Shopping area','12 floors of Uniqlo, Itoya stationery, Muji\'s flagship hotel store and the department-store food halls.',['2B','5B','17C']],
+ ['Tokyo Character Street','Tokyo: Tokyo Station',35.6805,139.7680,'Character shops','30 shops in one passage: Pokemon, Ghibli, Kirby, Snoopy, Hello Kitty.',['15B']],
+ ['Sunshine City and Otome Road','Tokyo: Ikebukuro',35.7290,139.7195,'Mall','Pokemon Center Mega Tokyo, Animate (the biggest anime store), J-World, Don Quijote nearby.',['17A']],
+ ['Nakano Broadway','Tokyo: Nakano',35.7088,139.6660,'Collectibles','Four floors of manga, figures, vintage toys and watches (Mandarake).',['17B']],
+ ['Sannenzaka and Ninenzaka','Kyoto: Higashiyama',34.9975,135.7810,'Street','Kiyomizu pottery, fans, chopsticks, matcha sweets, Ghibli and Snoopy shops in old houses.',['9A','9C']],
+ ['Teramachi and Shinkyogoku arcades','Kyoto: downtown',35.0065,135.7680,'Arcade','Covered streets of souvenirs, anime shops, stationery and school-trip gifts next to Nishiki Market.',['12A']],
+ ['Shinsaibashi-suji','Osaka: Minami',34.6725,135.5012,'Arcade','600 m covered street: drugstores, fashion, Daimaru, Pokemon Cafe, ending at Dotonbori.',['13B','14C']],
+ ['Amerikamura','Osaka: Minami',34.6720,135.4985,'Street','Streetwear, sneakers and vintage around Triangle Park.',['14C']],
+ ['Den Den Town','Osaka: Nipponbashi',34.6575,135.5058,'Electronics and anime','Osaka\'s Akihabara: figures, retro games, arcades and maid cafés.',['14A','14C']],
+ ['Umeda: HEP Five, Pokemon Center, Nintendo Osaka','Osaka: Umeda',34.7030,135.4985,'Malls','Ferris wheel on the roof, Pokemon Center and Nintendo Osaka in Daimaru, Grand Front shops.',['13C']],
+ ['Universal CityWalk','Osaka: Universal City',34.6670,135.4345,'Mall','Shops and food outside the park gate.',['13A']]];
+
 const CITY = {tokyo:'Tokyo',hakone:'Hakone',kyoto:'Kyoto',osaka:'Osaka'};
-return {P,HOTELS,FOOD,DAYS,FUJI,WEATHER,CITY,STREETS,ALPS,SNACKS};
+return {P,HOTELS,FOOD,DAYS,FUJI,WEATHER,CITY,STREETS,ALPS,SNACKS,SHOPS};
 })();
