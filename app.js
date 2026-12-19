@@ -479,8 +479,9 @@ function hotelsView() {
    ${T.HOTELS.map(s => `<h3 class="s">${esc(s.stay)}</h3><p class="lead">Base: <b>${esc(s.base)}</b>. ${esc(s.why)}</p>
    ${s.list.map(h => `<div class="card"><h4><button data-h="${h.k}">${esc(h.name)}</button></h4><div class="meta">${esc(h.type)} · ${esc(h.walk)}</div>
      <p>${esc(h.rooms)} ${h.checked ? '<span class="ok">Checked</span>' : '<span class="todo">Size to confirm</span>'}</p>
+     ${h.reviews ? `<div class="revs"><span class="revtot">★ ${h.reviews.reduce((a, r) => a + (r.count || 0), 0).toLocaleString('en')} reviews</span>${h.reviews.map(r => `<a class="rev" href="${esc(r.url)}" target="_blank" rel="noopener"><b>${esc(r.site)}</b> ${esc(r.score)}${r.count ? ` · ${r.count.toLocaleString('en')}` : ''}</a>`).join('')}<a class="rev" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name)}" target="_blank" rel="noopener"><b>Google</b> reviews ↗</a></div>` : ''}
      <div class="links"><a href="${esc(h.url)}" target="_blank" rel="noopener">Hotel info</a><a href="${gmap(h)}" target="_blank" rel="noopener">Google Maps</a></div></div>`).join('')}`).join('')}
-   <p class="note">Live prices: search the dates on Booking.com, Agoda or the hotel's own site. Nothing is booked yet.</p></div>`;
+   <p class="note">Review scores and counts from Hotels.com, Trip.com, Tripadvisor and Agoda, read in Oct to Dec 2026; tap a site to read the reviews. Nothing is booked yet.</p></div>`;
   panel.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => { const p = PLACE[b.dataset.h]; map.setView([p.lat, p.lng], 16); }));
   const pts = HOTEL.map(h => [h.lat, h.lng]); fit(L.latLngBounds(pts).pad(.1));
 }
